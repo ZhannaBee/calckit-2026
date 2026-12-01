@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-SITE.pages.dev/sitemap.xml
+Sitemap: https://https://calckit-2026.crimson-firefly-9d4b.workers.dev//sitemap.xml
