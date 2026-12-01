@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쿠팡 로켓그로스 마진·수수료·ROAS 손익분기 계산기 (2026)</title>
+  <meta name="description" content="2026년 쿠팡 로켓그로스 판매수수료(부가세 포함), 사이즈별 입출고비·배송비, 광고비 손익분기 ROAS와 건당 순수익을 바로 계산하고 CSV로 내보낼 수 있는 무료 계산기입니다.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "쿠팡 로켓그로스 마진 계산기 2026",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <div class="font-bold text-slate-900 text-sm sm:text-base">쿠팡 로켓그로스 마진 계산기 <span class="text-blue-600">2026</span></div>
+      <a href="../" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-blue-600">전체 도구</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">쿠팡 로켓그로스 마진 · 수수료 · 손익분기 ROAS 계산기</h1>
+      <p class="text-sm text-slate-600 mt-1">카테고리 판매수수료(부가세 10% 별도 반영), 사이즈별 입출고비·배송비, 매입원가와 광고비를 넣어 실제 순수익과 최소 ROAS를 바로 확인하세요.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="c-price" class="block text-xs font-semibold text-slate-600 mb-1">판매가 (원)</label>
+            <input id="c-price" type="number" step="100" value="24900" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold">
+          </div>
+          <div>
+            <label for="c-cost" class="block text-xs font-semibold text-slate-600 mb-1">매입 원가 + 포장비 (원)</label>
+            <input id="c-cost" type="number" step="100" value="8500" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label for="c-fee-rate" class="block text-xs font-semibold text-slate-600 mb-1">카테고리 판매수수료 (%, VAT 별도)</label>
+            <input id="c-fee-rate" type="number" step="0.1" value="10.8" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label for="c-size" class="block text-xs font-semibold text-slate-600 mb-1">로켓그로스 상품 사이즈 (기본 시작가)</label>
+            <select id="c-size" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="600,1350">극소형 (입출고 600 + 배송 1,350원~)</option>
+              <option value="650,1550" selected>소형 (입출고 650 + 배송 1,550원~)</option>
+              <option value="1250,2100">중형 (입출고 1,250 + 배송 2,100원~)</option>
+              <option value="1375,2200">대형1 (입출고 1,375 + 배송 2,200원~)</option>
+              <option value="1375,4100">대형2 (입출고 1,375 + 배송 4,100원~)</option>
+              <option value="1375,5600">특대형 (입출고 1,375 + 배송 5,600원~)</option>
+            </select>
+          </div>
+          <div>
+            <label for="c-fulfill" class="block text-xs font-semibold text-slate-600 mb-1">입출고 + 배송비 합계 (원, VAT 별도)</label>
+            <input id="c-fulfill" type="number" step="50" value="2200" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label for="c-ads" class="block text-xs font-semibold text-slate-600 mb-1">건당 광고비 (원)</label>
+            <input id="c-ads" type="number" step="100" value="2500" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+          </div>
+        </div>
+        <p class="text-xs text-slate-400">※ 입출고·배송비는 쿠팡 공식 사이즈별 시작가 기준이며, 카테고리·판매가 구간에 따라 실제 요금을 직접 수정해 계산할 수 있습니다.</p>
+      </div>
+
+      <div class="md:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div>
+            <div class="text-xs font-semibold text-slate-500">건당 예상 순수익 (광고비 차감 후)</div>
+            <div id="co-net" class="tabular text-3xl font-extrabold text-emerald-600 mt-1">8,522원</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+            <div>
+              <div class="text-xs text-slate-500">순마진율</div>
+              <div id="co-margin" class="tabular text-lg font-bold text-slate-900">34.2%</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500">손익분기 ROAS</div>
+              <div id="co-roas" class="tabular text-lg font-bold text-blue-600">226%</div>
+            </div>
+          </div>
+          <dl class="pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+            <div class="flex justify-between"><dt>판매수수료 (VAT 10% 포함)</dt><dd id="co-fee" class="tabular font-medium text-slate-900">2,958원</dd></div>
+            <div class="flex justify-between"><dt>물류비 합계 (VAT 10% 포함)</dt><dd id="co-logi" class="tabular font-medium text-slate-900">2,420원</dd></div>
+            <div class="flex justify-between"><dt>광고비 제외 공헌이익</dt><dd id="co-contrib" class="tabular font-medium text-slate-900">11,022원</dd></div>
+          </dl>
+        </div>
+        <button type="button" id="btn-co-csv" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
+          계산 결과 CSV 다운로드
+        </button>
+      </div>
+    </div>
+
+    <footer class="text-center text-xs text-slate-400 pt-6 border-t border-slate-200">
+      쿠팡 로켓그로스 마진 계산기 2026 · 독립 셀러 유틸리티 (쿠팡 공식 페이지 아님)
+    </footer>
+  </main>
+
+  <script>
+    const q = (id) => document.getElementById(id);
+    const fmt = (n) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+    let lastCo = null;
+
+    function calcCoupang() {
+      const price = Math.max(0, parseFloat(q('c-price').value) || 0);
+      const cost = Math.max(0, parseFloat(q('c-cost').value) || 0);
+      const feeRate = Math.max(0, parseFloat(q('c-fee-rate').value) || 0) / 100;
+      const fulfill = Math.max(0, parseFloat(q('c-fulfill').value) || 0);
+      const ads = Math.max(0, parseFloat(q('c-ads').value) || 0);
+
+      const salesFeeVat = price * feeRate * 1.1;
+      const logiVat = fulfill * 1.1;
+      const contrib = price - cost - salesFeeVat - logiVat;
+      const net = contrib - ads;
+      const margin = price > 0 ? (net / price) * 100 : 0;
+      const beRoas = contrib > 0 ? (price / contrib) * 100 : 0;
+
+      const netEl = q('co-net');
+      netEl.textContent = fmt(net);
+      netEl.className = `tabular text-3xl font-extrabold mt-1 ${net >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      q('co-margin').textContent = `${margin.toFixed(1)}%`;
+      q('co-roas').textContent = contrib > 0 ? `${Math.round(beRoas)}%` : '적자 구조';
+      q('co-fee').textContent = fmt(salesFeeVat);
+      q('co-logi').textContent = fmt(logiVat);
+      q('co-contrib').textContent = fmt(contrib);
+      lastCo = { price, cost, salesFeeVat, logiVat, ads, net, margin, beRoas };
+    }
+
+    q('c-size').addEventListener('change', (e) => {
+      const [inOut, ship] = e.target.value.split(',').map(Number);
+      q('c-fulfill').value = String(inOut + ship);
+      calcCoupang();
+    });
+    ['c-price', 'c-cost', 'c-fee-rate', 'c-fulfill', 'c-ads'].forEach((id) => q(id).addEventListener('input', calcCoupang));
+    q('btn-co-csv').addEventListener('click', () => {
+      if (!lastCo) return;
+      const csv = '\uFEFF판매가,원가,판매수수료(VAT포함),물류비(VAT포함),광고비,순수익,순마진율(%),손익분기ROAS(%)\n' +
+        `${lastCo.price},${lastCo.cost},${Math.round(lastCo.salesFeeVat)},${Math.round(lastCo.logiVat)},${lastCo.ads},${Math.round(lastCo.net)},${lastCo.margin.toFixed(1)},${Math.round(lastCo.beRoas)}`;
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'coupang_rocket_growth_2026.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    });
+    calcCoupang();
+  </script>
+</body>
+</html>

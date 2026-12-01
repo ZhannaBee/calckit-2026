@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stripe Fee Calculator 2026 — US, UK, Australia, Canada, Ireland &amp; International</title>
+  <meta name="description" content="Calculate exact 2026 Stripe card fees for US, UK, Australia, Canada, and Ireland. Includes international card surcharge (+1.5%), currency conversion, and reverse gross-up billing.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stripe Fee Calculator 2026",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <div class="font-bold text-slate-900 text-sm sm:text-base">Stripe Fee Calculator <span class="text-indigo-600">2026</span></div>
+      <a href="../" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-indigo-600">All Tools</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Stripe Fee &amp; International Gross-Up Calculator</h1>
+      <p class="text-sm text-slate-600 mt-1">Compare domestic vs. international card and currency conversion fees across 5 major Stripe regions, or calculate the exact invoice amount to pass fees to the customer.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1">
+          <button type="button" id="m-forward" class="py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm">Net Payout</button>
+          <button type="button" id="m-reverse" class="py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600">Reverse Gross-Up</button>
+        </div>
+
+        <div>
+          <label for="s-region" class="block text-xs font-semibold text-slate-600 mb-1">Stripe Account Country</label>
+          <select id="s-region" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="US">United States — 2.9% + $0.30 (FX +1.0%)</option>
+            <option value="UK">United Kingdom — 1.5% + £0.20 (FX +2.0%)</option>
+            <option value="AU">Australia — 1.65% + A$0.30 (FX +2.0%)</option>
+            <option value="CA">Canada — 2.9% + CA$0.30 (FX +2.0%)</option>
+            <option value="IE">Ireland (EEA) — 1.5% + €0.25 (FX +2.0%)</option>
+          </select>
+        </div>
+
+        <div>
+          <label id="lbl-amt" for="s-amount" class="block text-xs font-semibold text-slate-600 mb-1">Charge Amount (<span id="cur-sym">$</span>)</label>
+          <input id="s-amount" type="number" min="1" step="0.01" value="100.00" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-base font-bold">
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-slate-100 text-sm">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="s-intl" type="checkbox" class="rounded text-indigo-600">
+            <span>International Card (+1.5%)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="s-fx" type="checkbox" class="rounded text-indigo-600">
+            <span id="lbl-fx">Currency Conversion (+1.0%)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="s-manual" type="checkbox" class="rounded text-indigo-600">
+            <span>Manually Entered Card (+0.5%)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div>
+            <div id="out-primary-lbl" class="text-xs font-semibold text-slate-500">You Receive (Net Payout)</div>
+            <div id="out-primary" class="tabular text-3xl font-extrabold text-emerald-600 mt-1">$96.80</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+            <div>
+              <div class="text-xs text-slate-500">Stripe Fee</div>
+              <div id="out-fee" class="tabular text-lg font-bold text-indigo-600">$3.20</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500">Effective Rate</div>
+              <div id="out-rate" class="tabular text-lg font-bold text-slate-900">3.20%</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-600 flex justify-between">
+            <span>Total Charged to Customer</span>
+            <span id="out-gross" class="tabular font-semibold text-slate-900">$100.00</span>
+          </div>
+        </div>
+        <button type="button" id="btn-stripe-csv" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
+          Export Result to CSV
+        </button>
+      </div>
+    </div>
+
+    <footer class="text-center text-xs text-slate-400 pt-6 border-t border-slate-200">
+      Stripe Fee Calculator 2026 · Standard published card pricing (not affiliated with Stripe, Inc.).
+    </footer>
+  </main>
+
+  <script>
+    const S_REG = {
+      US: { sym: '$', base: 0.029, flat: 0.30, intl: 0.015, fx: 0.010 },
+      UK: { sym: '£', base: 0.015, flat: 0.20, intl: 0.015, fx: 0.020 },
+      AU: { sym: 'A$', base: 0.0165, flat: 0.30, intl: 0.015, fx: 0.020 },
+      CA: { sym: 'CA$', base: 0.029, flat: 0.30, intl: 0.015, fx: 0.020 },
+      IE: { sym: '€', base: 0.015, flat: 0.25, intl: 0.015, fx: 0.020 }
+    };
+    let sMode = 'forward';
+    let lastStripe = null;
+    const g = (id) => document.getElementById(id);
+
+    function calcStripe() {
+      const r = S_REG[g('s-region').value];
+      const amt = Math.max(0, parseFloat(g('s-amount').value) || 0);
+      const pct = r.base + (g('s-intl').checked ? r.intl : 0) + (g('s-fx').checked ? r.fx : 0) + (g('s-manual').checked ? 0.005 : 0);
+      g('cur-sym').textContent = r.sym;
+      g('lbl-fx').textContent = `Currency Conversion (+${(r.fx * 100).toFixed(1)}%)`;
+
+      let gross = amt, fee = 0, net = 0;
+      if (sMode === 'forward') {
+        fee = amt > 0 ? amt * pct + r.flat : 0;
+        net = Math.max(0, amt - fee);
+        g('out-primary-lbl').textContent = 'You Receive (Net Payout)';
+        g('out-primary').textContent = `${r.sym}${net.toFixed(2)}`;
+      } else {
+        gross = amt > 0 ? (amt + r.flat) / (1 - pct) : 0;
+        fee = gross - amt;
+        net = amt;
+        g('out-primary-lbl').textContent = 'Exact Amount to Charge Customer';
+        g('out-primary').textContent = `${r.sym}${gross.toFixed(2)}`;
+      }
+      const eff = gross > 0 ? (fee / gross) * 100 : 0;
+      g('out-fee').textContent = `${r.sym}${fee.toFixed(2)}`;
+      g('out-rate').textContent = `${eff.toFixed(2)}%`;
+      g('out-gross').textContent = `${r.sym}${gross.toFixed(2)}`;
+      lastStripe = { region: g('s-region').value, mode: sMode, gross, fee, net, eff };
+    }
+
+    g('m-forward').addEventListener('click', () => {
+      sMode = 'forward';
+      g('m-forward').className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm';
+      g('m-reverse').className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600';
+      g('lbl-amt').innerHTML = `Charge Amount (<span id="cur-sym">${S_REG[g('s-region').value].sym}</span>)`;
+      calcStripe();
+    });
+    g('m-reverse').addEventListener('click', () => {
+      sMode = 'reverse';
+      g('m-reverse').className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm';
+      g('m-forward').className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600';
+      g('lbl-amt').innerHTML = `Target Net Payout (<span id="cur-sym">${S_REG[g('s-region').value].sym}</span>)`;
+      calcStripe();
+    });
+    ['s-region', 's-intl', 's-fx', 's-manual'].forEach((id) => g(id).addEventListener('change', calcStripe));
+    g('s-amount').addEventListener('input', calcStripe);
+    g('btn-stripe-csv').addEventListener('click', () => {
+      if (!lastStripe) return;
+      const csv = 'Region,Mode,GrossCharge,StripeFee,NetPayout,EffectiveRatePct\n' +
+        `${lastStripe.region},${lastStripe.mode},${lastStripe.gross.toFixed(2)},${lastStripe.fee.toFixed(2)},${lastStripe.net.toFixed(2)},${lastStripe.eff.toFixed(2)}`;
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'stripe_fee_2026.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    });
+    calcStripe();
+  </script>
+</body>
+</html>

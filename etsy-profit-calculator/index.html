@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etsy Profit Calculator 2026 — Digital & Physical Fees (US, UK, Canada)</title>
+  <meta name="description" content="Free 2026 Etsy Profit & Fee Calculator for Digital Products and Physical items. Includes US, UK (0.48% Regulatory Fee), and Canada Etsy Payments fees, Offsite Ads, target margin reverse pricing, and CSV export.">
+  <meta property="og:title" content="Etsy Profit Calculator 2026 — Digital, Physical & Reverse Pricing">
+  <meta property="og:description" content="Calculate real 2026 Etsy seller fees (6.5% transaction, US/UK/CA processing, UK 0.48% regulatory fee, Offsite Ads) and reverse-calculate your exact listing price.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Etsy Profit Calculator 2026",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free 2026 Etsy fee and profit calculator supporting digital products, physical goods, US/UK/Canada payment processing fees, Offsite Ads, reverse margin pricing, and CSV export."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are Etsy seller fees in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In 2026, Etsy charges a $0.20 USD listing fee, a 6.5% transaction fee on the item price plus shipping, and a regional payment processing fee (3% + $0.25 in the US, 4% + £0.20 in the UK, 3% + CA$0.25 in Canada). UK sellers also pay a 0.48% Regulatory Operating Fee updated on June 22, 2026."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Etsy charge different fees for digital products?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Etsy charges the exact same $0.20 listing fee, 6.5% transaction fee, and payment processing fee on digital downloads as on physical items. However, because digital products have $0 shipping and near-zero unit COGS, fixed fees ($0.20 + $0.25) take a larger percentage share on low-priced digital items."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much are Etsy Offsite Ads fees in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Offsite Ads cost 15% per attributed order for shops earning under $10,000 in 365 days (opt-out allowed), or 12% mandatory for shops at $10,000+ per year, capped at $100 per order."
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 0.6; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-orange-600 text-white font-extrabold flex items-center justify-center text-lg shadow-sm">E</div>
+        <div>
+          <div class="font-bold text-slate-900 leading-tight text-sm sm:text-base">Etsy Profit Calculator <span class="text-orange-600">2026</span></div>
+          <div class="text-xs text-slate-500 hidden sm:block">US · UK (0.48% Reg. Fee) · Canada · Digital &amp; Physical</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium text-slate-600">
+        <a href="../" class="hover:text-orange-600 transition px-2 py-1">All Tools</a>
+        <button type="button" id="nav-calc" class="hover:text-orange-600 transition px-2 py-1">Calculator</button>
+        <button type="button" id="nav-compare" class="hover:text-orange-600 transition px-2 py-1">SKU Sheet (<span id="saved-count-nav">0</span>)</button>
+        <button type="button" id="nav-faq" class="hover:text-orange-600 transition px-2 py-1">2026 Rates</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- Hero -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 mb-2">
+          Updated for June 2026 Etsy Fee Schedule
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          Etsy Profit &amp; Reverse Pricing Calculator
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
+          Calculate exact net profit after 2026 Etsy listing, transaction (6.5%), regional payment processing, UK regulatory (0.48%), and Offsite Ads fees — or reverse-solve the exact price for your target margin.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btn-copy-summary" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-sm">
+          Copy Summary
+        </button>
+        <button type="button" id="btn-export-csv" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+          Export CSV
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Calculator Grid -->
+    <section id="sec-calc" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Controls Card -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <!-- Mode Tabs -->
+        <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1" role="tablist">
+          <button type="button" id="tab-profit" role="tab" aria-selected="true" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition">
+            Profit &amp; Fee Breakdown
+          </button>
+          <button type="button" id="tab-reverse" role="tab" aria-selected="false" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            Target Margin Reverse Pricing
+          </button>
+        </div>
+
+        <!-- Product Type + Region Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Product Type</label>
+            <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-lg gap-1">
+              <button type="button" id="type-digital" class="py-1.5 px-2.5 rounded-md text-xs font-semibold bg-orange-600 text-white shadow-sm transition">
+                Digital Product
+              </button>
+              <button type="button" id="type-physical" class="py-1.5 px-2.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                Physical Item
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="sel-region" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Seller Bank Country</label>
+            <select id="sel-region" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="US">United States — USD ($ · 3% + $0.25)</option>
+              <option value="UK">United Kingdom — GBP (£ · 4% + £0.20 + 0.48%)</option>
+              <option value="CA">Canada — CAD (CA$ · 3% + CA$0.25)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 font-medium">Presets:</span>
+          <button type="button" data-preset="digital-planner" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 font-medium transition">Digital Planner ($9.99)</button>
+          <button type="button" data-preset="svg-bundle" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 font-medium transition">Low-Ticket SVG ($4.50)</button>
+          <button type="button" data-preset="pod-shirt" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 font-medium transition">POD T-Shirt ($28 + $5 ship)</button>
+          <button type="button" data-preset="handmade-mug" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 font-medium transition">Handmade Mug ($38)</button>
+        </div>
+
+        <!-- SKU Name -->
+        <div>
+          <label for="in-sku" class="block text-xs font-semibold text-slate-600 mb-1">Product / SKU Label (for comparison sheet &amp; CSV)</label>
+          <input id="in-sku" type="text" value="Digital Notion Template" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+        </div>
+
+        <!-- Primary Numeric Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Forward Mode: Selling Price -->
+          <div id="wrap-price">
+            <label for="in-price" class="block text-xs font-semibold text-slate-600 mb-1">Item Listing Price (<span class="cur-sym">$</span>)</label>
+            <input id="in-price" type="number" min="0.20" step="0.01" value="14.99" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+
+          <!-- Reverse Mode: Target Margin % -->
+          <div id="wrap-target-margin" class="hidden">
+            <label for="in-target-margin" class="block text-xs font-semibold text-orange-700 mb-1">Target Net Profit Margin (%)</label>
+            <input id="in-target-margin" type="number" min="1" max="88" step="1" value="55" class="tabular w-full rounded-lg border-2 border-orange-400 bg-orange-50/40 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+
+          <div>
+            <label for="in-cogs" class="block text-xs font-semibold text-slate-600 mb-1">Unit Material / POD / Design Cost (<span class="cur-sym">$</span>)</label>
+            <input id="in-cogs" type="number" min="0" step="0.01" value="0.00" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+
+          <div id="wrap-ship-charged" class="hidden">
+            <label for="in-ship-charged" class="block text-xs font-semibold text-slate-600 mb-1">Shipping Charged to Buyer (<span class="cur-sym">$</span>)</label>
+            <input id="in-ship-charged" type="number" min="0" step="0.01" value="0.00" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+
+          <div id="wrap-ship-cost" class="hidden">
+            <label for="in-ship-cost" class="block text-xs font-semibold text-slate-600 mb-1">Your Actual Shipping &amp; Packaging Cost (<span class="cur-sym">$</span>)</label>
+            <input id="in-ship-cost" type="number" min="0" step="0.01" value="0.00" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+
+          <div>
+            <label for="in-etsy-ads" class="block text-xs font-semibold text-slate-600 mb-1">Etsy Onsite Ads Spend / Order (<span class="cur-sym">$</span>)</label>
+            <input id="in-etsy-ads" type="number" min="0" step="0.01" value="0.00" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+
+          <div>
+            <label for="in-qty" class="block text-xs font-semibold text-slate-600 mb-1">Order Quantity (Units per Order)</label>
+            <input id="in-qty" type="number" min="1" max="500" step="1" value="1" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+          </div>
+        </div>
+
+        <!-- Optional 2026 Fee Toggles -->
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sel-offsite" class="block text-xs font-semibold text-slate-600 mb-1">Offsite Ads Attribution</label>
+              <select id="sel-offsite" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <option value="0">None (0% — Organic / Direct Sale)</option>
+                <option value="0.15">Under $10k/yr Shop (15%, max $100)</option>
+                <option value="0.12">$10k+/yr Mandatory Tier (12%, max $100)</option>
+              </select>
+            </div>
+            <div>
+              <label for="in-tax-rate" class="block text-xs font-semibold text-slate-600 mb-1">Buyer Sales Tax / VAT (%) <span class="text-slate-400 font-normal">(processing base)</span></label>
+              <input id="in-tax-rate" type="number" min="0" max="27" step="0.5" value="0" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-x-6 gap-y-2 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input id="chk-fx" type="checkbox" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+              <span>Currency Conversion (+2.5%)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input id="chk-share" type="checkbox" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+              <span>Share &amp; Save Link (-4.0% refund)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Action Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" id="btn-add-sku" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-orange-600 hover:bg-orange-700 text-white transition shadow-sm">
+            + Add to SKU Comparison Sheet
+          </button>
+          <button type="button" id="btn-reset" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition">
+            Reset Defaults
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Live Results Dashboard -->
+      <div class="lg:col-span-5 space-y-5">
+        <!-- Reverse Pricing Banner (visible in Reverse Mode) -->
+        <div id="reverse-banner" class="hidden bg-orange-600 text-white rounded-2xl p-5 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-orange-100">Recommended Listing Price</div>
+          <div id="out-rec-price" class="tabular text-3xl sm:text-4xl font-extrabold mt-1">$17.65</div>
+          <div id="out-rec-note" class="text-xs text-orange-100 mt-1.5">To keep a 55.0% net margin after all 2026 Etsy fees.</div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Net Profit / Order</div>
+            <div id="out-net-profit" class="tabular text-2xl font-extrabold text-emerald-600 mt-1">$13.12</div>
+            <div id="out-revenue-sub" class="tabular text-xs text-slate-500 mt-0.5">Revenue: $14.99</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Net Profit Margin</div>
+            <div id="out-margin" class="tabular text-2xl font-extrabold text-slate-900 mt-1">87.5%</div>
+            <div id="out-breakeven" class="tabular text-xs text-slate-500 mt-0.5">Break-even: $0.50</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Total Etsy Fees</div>
+            <div id="out-total-fees" class="tabular text-xl font-bold text-orange-600 mt-1">$1.87</div>
+            <div id="out-eff-fee-rate" class="tabular text-xs text-slate-500 mt-0.5">12.5% of revenue</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Est. Monthly (100 sales)</div>
+            <div id="out-monthly-100" class="tabular text-xl font-bold text-slate-900 mt-1">$1,312</div>
+            <div class="text-xs text-slate-500 mt-0.5">Before income tax</div>
+          </div>
+        </div>
+
+        <!-- Chart Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900">Revenue Split Breakdown</h2>
+            <span id="out-region-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">US · USD</span>
+          </div>
+          <div class="relative h-56">
+            <canvas id="split-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Itemized Fee Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-sm font-bold text-slate-900 mb-3">Itemized 2026 Fee Breakdown</h2>
+          <dl class="space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between">
+              <dt class="text-slate-600">Listing Fee (<span id="lbl-listing-unit">$0.20</span> × qty)</dt>
+              <dd id="fee-listing" class="tabular font-medium text-slate-900">$0.20</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-600">Transaction Fee (6.5%)</dt>
+              <dd id="fee-transaction" class="tabular font-medium text-slate-900">$0.97</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt id="lbl-processing" class="text-slate-600">Payment Processing (3% + $0.25)</dt>
+              <dd id="fee-processing" class="tabular font-medium text-slate-900">$0.70</dd>
+            </div>
+            <div id="row-reg-fee" class="hidden flex justify-between">
+              <dt class="text-slate-600">UK Regulatory Operating Fee (0.48%)</dt>
+              <dd id="fee-regulatory" class="tabular font-medium text-slate-900">£0.00</dd>
+            </div>
+            <div id="row-offsite" class="hidden flex justify-between">
+              <dt id="lbl-offsite" class="text-slate-600">Offsite Ads Fee</dt>
+              <dd id="fee-offsite" class="tabular font-medium text-orange-700">$0.00</dd>
+            </div>
+            <div id="row-fx" class="hidden flex justify-between">
+              <dt class="text-slate-600">Currency Conversion Fee (2.5%)</dt>
+              <dd id="fee-fx" class="tabular font-medium text-slate-900">$0.00</dd>
+            </div>
+            <div id="row-share" class="hidden flex justify-between text-emerald-700">
+              <dt>Share &amp; Save Refund (-4.0%)</dt>
+              <dd id="fee-share" class="tabular font-semibold">-$0.00</dd>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-slate-100">
+              <dt class="text-slate-600">Unit Costs + Shipping + Onsite Ads</dt>
+              <dd id="fee-seller-costs" class="tabular font-medium text-slate-900">$0.00</dd>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-slate-200 font-bold text-slate-900">
+              <dt>Net Profit per Order</dt>
+              <dd id="fee-net-bottom" class="tabular text-emerald-600">$13.12</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKU Comparison Table (Spreadsheet-style) -->
+    <section id="sec-compare" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">SKU Comparison Sheet</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Save multiple products or price points side by side, then export directly to CSV for Excel or Google Sheets.</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="btn-clear-skus" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-slate-300 hover:bg-slate-100 transition">
+            Clear All
+          </button>
+          <button type="button" id="btn-export-skus" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+            Download CSV
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+              <th class="py-2.5 pr-3">Product / SKU</th>
+              <th class="py-2.5 px-2">Region</th>
+              <th class="py-2.5 px-2">Type</th>
+              <th class="py-2.5 px-2 text-right">Revenue</th>
+              <th class="py-2.5 px-2 text-right">Etsy Fees</th>
+              <th class="py-2.5 px-2 text-right">Net Profit</th>
+              <th class="py-2.5 px-2 text-right">Margin</th>
+              <th class="py-2.5 pl-2 text-right">Remove</th>
+            </tr>
+          </thead>
+          <tbody id="sku-tbody" class="divide-y divide-slate-100">
+            <tr id="sku-empty-row">
+              <td colspan="8" class="py-6 text-center text-slate-400">No SKUs saved yet. Click "+ Add to SKU Comparison Sheet" above to compare price tiers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEO & 2026 Fee Reference Section -->
+    <section id="sec-faq" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-3">2026 Etsy Fee Schedule Summary</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                <th class="py-2 pr-2">Country</th>
+                <th class="py-2 px-2">Listing</th>
+                <th class="py-2 px-2">Transaction</th>
+                <th class="py-2 px-2">Etsy Payments</th>
+                <th class="py-2 pl-2">Reg. Fee (Jun 2026)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 tabular">
+              <tr>
+                <td class="py-2.5 pr-2 font-semibold">United States</td>
+                <td class="py-2.5 px-2">$0.20</td>
+                <td class="py-2.5 px-2">6.5%</td>
+                <td class="py-2.5 px-2">3.0% + $0.25</td>
+                <td class="py-2.5 pl-2 text-slate-400">None</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-semibold">United Kingdom</td>
+                <td class="py-2.5 px-2">~$0.20 (£0.16)</td>
+                <td class="py-2.5 px-2">6.5%</td>
+                <td class="py-2.5 px-2">4.0% + £0.20</td>
+                <td class="py-2.5 pl-2 font-semibold text-orange-700">0.48%</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-semibold">Canada</td>
+                <td class="py-2.5 px-2">~$0.20 (CA$0.28)</td>
+                <td class="py-2.5 px-2">6.5%</td>
+                <td class="py-2.5 px-2">3.0% + CA$0.25</td>
+                <td class="py-2.5 pl-2 text-slate-400">None</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-500 mt-3">
+          Offsite Ads add 15% (shops under $10k/yr) or 12% ($10k+/yr mandatory), capped at $100 per order. Fixed listing and processing fees take the largest percentage bite on low-priced digital items under $5.
+        </p>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-orange-600" aria-expanded="true">
+              <span>Why did UK Etsy fees rise in June 2026?</span>
+              <span class="faq-icon text-slate-400 ml-2">-</span>
+            </button>
+            <div class="faq-body text-slate-600 mt-1.5 leading-relaxed">
+              Effective June 22, 2026, Etsy increased the UK Regulatory Operating Fee from 0.32% to 0.48% on item price plus shipping. Select United Kingdom above to include it automatically.
+            </div>
+          </div>
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-orange-600" aria-expanded="false">
+              <span>How are digital product fees calculated?</span>
+              <span class="faq-icon text-slate-400 ml-2">+</span>
+            </button>
+            <div class="faq-body hidden text-slate-600 mt-1.5 leading-relaxed">
+              Digital downloads pay the same $0.20 listing fee, 6.5% transaction fee, and payment processing fee as physical goods. Because fixed fees ($0.45 in the US) do not scale down, a $5 digital file loses nearly 19% to fees before ads.
+            </div>
+          </div>
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-orange-600" aria-expanded="false">
+              <span>How does Reverse Margin Pricing work?</span>
+              <span class="faq-icon text-slate-400 ml-2">+</span>
+            </button>
+            <div class="faq-body hidden text-slate-600 mt-1.5 leading-relaxed">
+              Switch to "Target Margin Reverse Pricing" and enter your desired net margin (e.g., 55%). The tool algebraically solves for the exact listing price that covers COGS, shipping, and every percentage and flat 2026 Etsy fee.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- Monetization Slot: Affiliate / Digital Sheet Template (Replace href with your real Gumroad / Affiliate URL) -->
+    <section class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-orange-400">Seller Toolkit · Sponsored Slot</div>
+        <h2 class="text-base sm:text-lg font-bold mt-0.5">Need a Multi-SKU 2026 Etsy Profit Tracker in Google Sheets?</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Track 50+ listings, monthly ad spend, and automatic US/UK/CA fee formulas in one spreadsheet template. (Replace this block with your Gumroad or Printful/Gelato affiliate link.)</p>
+      </div>
+      <div class="shrink-0">
+        <a href="https://gumroad.com" target="_blank" rel="noopener noreferrer sponsored" class="inline-block px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold transition">
+          Get Sheet Template ($7)
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 py-4 border-t border-slate-200">
+      Etsy Profit Calculator 2026 · Independent seller utility (not affiliated with Etsy, Inc.) · Verify final payout rates in your Etsy Payment Account.
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const REGIONS = {
+      US: { code: 'US', currency: 'USD', sym: '$', listingFlat: 0.20, txRate: 0.065, procRate: 0.030, procFlat: 0.25, regRate: 0.0, offsiteCap: 100 },
+      UK: { code: 'UK', currency: 'GBP', sym: '£', listingFlat: 0.16, txRate: 0.065, procRate: 0.040, procFlat: 0.20, regRate: 0.0048, offsiteCap: 80 },
+      CA: { code: 'CA', currency: 'CAD', sym: 'CA$', listingFlat: 0.28, txRate: 0.065, procRate: 0.030, procFlat: 0.25, regRate: 0.0, offsiteCap: 135 }
+    };
+
+    const PRESETS = {
+      'digital-planner': { type: 'digital', sku: 'Digital Planner PDF', price: 9.99, cogs: 0, shipCharged: 0, shipCost: 0, ads: 0.50, qty: 1 },
+      'svg-bundle': { type: 'digital', sku: 'Low-Ticket SVG Bundle', price: 4.50, cogs: 0, shipCharged: 0, shipCost: 0, ads: 0, qty: 1 },
+      'pod-shirt': { type: 'physical', sku: 'POD Graphic T-Shirt', price: 28.00, cogs: 11.50, shipCharged: 5.00, shipCost: 4.99, ads: 1.50, qty: 1 },
+      'handmade-mug': { type: 'physical', sku: 'Handmade Ceramic Mug', price: 38.00, cogs: 9.00, shipCharged: 6.50, shipCost: 7.20, ads: 0, qty: 1 }
+    };
+
+    const state = {
+      mode: 'profit',      // 'profit' | 'reverse'
+      productType: 'digital',
+      region: 'US',
+      savedSkus: [],
+      lastResult: null
+    };
+
+    let splitChart = null;
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function fmtMoney(val, regionObj) {
+      const n = Number.isFinite(val) ? val : 0;
+      const sign = n < 0 ? '-' : '';
+      return `${sign}${regionObj.sym}${Math.abs(n).toFixed(2)}`;
+    }
+
+    function readInputs() {
+      const reg = REGIONS[state.region];
+      const isDigital = state.productType === 'digital';
+      const qty = Math.max(1, Math.round(parseFloat($('in-qty').value) || 1));
+      const price = Math.max(0, parseFloat($('in-price').value) || 0);
+      const targetMarginPct = Math.min(89, Math.max(1, parseFloat($('in-target-margin').value) || 50));
+      const cogs = Math.max(0, parseFloat($('in-cogs').value) || 0);
+      const shipCharged = isDigital ? 0 : Math.max(0, parseFloat($('in-ship-charged').value) || 0);
+      const shipCost = isDigital ? 0 : Math.max(0, parseFloat($('in-ship-cost').value) || 0);
+      const etsyAds = Math.max(0, parseFloat($('in-etsy-ads').value) || 0);
+      const offsiteRate = parseFloat($('sel-offsite').value) || 0;
+      const taxRate = Math.max(0, parseFloat($('in-tax-rate').value) || 0) / 100;
+      const fxOn = $('chk-fx').checked;
+      const shareOn = $('chk-share').checked;
+      const sku = ($('in-sku').value || 'Untitled SKU').trim();
+      return { reg, isDigital, qty, price, targetMarginPct, cogs, shipCharged, shipCost, etsyAds, offsiteRate, taxRate, fxOn, shareOn, sku };
+    }
+
+    function computeOrder(pricePerUnit, inp) {
+      const { reg, qty, cogs, shipCharged, shipCost, etsyAds, offsiteRate, taxRate, fxOn, shareOn } = inp;
+      const itemSubtotal = pricePerUnit * qty;
+      const revenue = itemSubtotal + shipCharged;
+      const buyerTotalWithTax = revenue * (1 + taxRate);
+
+      const listingFee = reg.listingFlat * qty;
+      const txFee = revenue * reg.txRate;
+      const procFee = buyerTotalWithTax * reg.procRate + reg.procFlat;
+      const regFee = revenue * reg.regRate;
+      const offsiteFee = Math.min(reg.offsiteCap, revenue * offsiteRate);
+      const fxFee = fxOn ? revenue * 0.025 : 0;
+      const shareRefund = shareOn ? revenue * 0.04 : 0;
+
+      const totalEtsyFees = Math.max(0, listingFee + txFee + procFee + regFee + offsiteFee + fxFee - shareRefund);
+      const sellerCosts = cogs * qty + shipCost + etsyAds;
+      const netProfit = revenue - totalEtsyFees - sellerCosts;
+      const marginPct = revenue > 0 ? (netProfit / revenue) * 100 : 0;
+      const effFeeRate = revenue > 0 ? (totalEtsyFees / revenue) * 100 : 0;
+
+      // Variable fee rate on revenue for break-even / reverse pricing
+      const varRate = reg.txRate + reg.procRate * (1 + taxRate) + reg.regRate + offsiteRate + (fxOn ? 0.025 : 0) - (shareOn ? 0.04 : 0);
+      const fixedCosts = listingFee + reg.procFlat + sellerCosts;
+      const denomBE = 1 - varRate;
+      const breakEvenRevenue = denomBE > 0.01 ? fixedCosts / denomBE : 0;
+      const breakEvenUnit = Math.max(0, (breakEvenRevenue - shipCharged) / qty);
+
+      return {
+        pricePerUnit, revenue, listingFee, txFee, procFee, regFee, offsiteFee, fxFee, shareRefund,
+        totalEtsyFees, sellerCosts, netProfit, marginPct, effFeeRate, breakEvenUnit, varRate, fixedCosts
+      };
+    }
+
+    function solveReversePrice(inp) {
+      const targetFrac = inp.targetMarginPct / 100;
+      const probe = computeOrder(10, inp);
+      const denom = 1 - probe.varRate - targetFrac;
+      if (denom <= 0.01) {
+        return { possible: false, maxMargin: Math.max(0, (1 - probe.varRate) * 100 - 1) };
+      }
+      const neededRevenue = probe.fixedCosts / denom;
+      const recUnitPrice = Math.max(0.20, (neededRevenue - inp.shipCharged) / inp.qty);
+      return { possible: true, recUnitPrice };
+    }
+
+    function updateChart(res, reg) {
+      const ctx = $('split-chart').getContext('2d');
+      const profitSlice = Math.max(0, res.netProfit);
+      const feeSlice = Math.max(0, res.totalEtsyFees);
+      const costSlice = Math.max(0, res.sellerCosts);
+      const data = [profitSlice, feeSlice, costSlice];
+
+      if (!splitChart) {
+        splitChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Net Profit', 'Etsy Fees', 'COGS / Ship / Ads'],
+            datasets: [{
+              data,
+              backgroundColor: ['#10b981', '#ea580c', '#64748b'],
+              borderWidth: 0,
+              hoverOffset: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14, font: { family: 'Inter', size: 12 } } },
+              tooltip: {
+                callbacks: {
+                  label: (item) => ` ${item.label}: ${REGIONS[state.region].sym}${Number(item.raw).toFixed(2)}`
+                }
+              }
+            }
+          }
+        });
+      } else {
+        splitChart.data.datasets[0].data = data;
+        splitChart.update();
+      }
+    }
+
+    function render() {
+      const inp = readInputs();
+      const reg = inp.reg;
+
+      document.querySelectorAll('.cur-sym').forEach((el) => { el.textContent = reg.sym; });
+      $('out-region-badge').textContent = `${reg.code} · ${reg.currency}`;
+      $('lbl-listing-unit').textContent = `${reg.sym}${reg.listingFlat.toFixed(2)}`;
+      $('lbl-processing').textContent = `Payment Processing (${(reg.procRate * 100).toFixed(0)}% + ${reg.sym}${reg.procFlat.toFixed(2)})`;
+
+      let activePrice = inp.price;
+      const revBanner = $('reverse-banner');
+
+      if (state.mode === 'reverse') {
+        revBanner.classList.remove('hidden');
+        const solved = solveReversePrice(inp);
+        if (solved.possible) {
+          activePrice = solved.recUnitPrice;
+          $('out-rec-price').textContent = fmtMoney(activePrice, reg);
+          $('out-rec-note').textContent = `Recommended listing price per unit to achieve ${inp.targetMarginPct.toFixed(1)}% net margin after 2026 Etsy fees.`;
+        } else {
+          $('out-rec-price').textContent = 'Not Possible';
+          $('out-rec-note').textContent = `Target margin exceeds max possible (${solved.maxMargin.toFixed(1)}%) under current fee settings. Lower target margin or turn off Offsite Ads.`;
+        }
+      } else {
+        revBanner.classList.add('hidden');
+      }
+
+      const res = computeOrder(activePrice, inp);
+      state.lastResult = { inp, res };
+
+      const netEl = $('out-net-profit');
+      netEl.textContent = fmtMoney(res.netProfit, reg);
+      netEl.className = `tabular text-2xl font-extrabold mt-1 ${res.netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      $('out-revenue-sub').textContent = `Revenue: ${fmtMoney(res.revenue, reg)}`;
+
+      const marginEl = $('out-margin');
+      marginEl.textContent = `${res.marginPct.toFixed(1)}%`;
+      marginEl.className = `tabular text-2xl font-extrabold mt-1 ${res.marginPct >= 0 ? 'text-slate-900' : 'text-rose-600'}`;
+      $('out-breakeven').textContent = `Break-even: ${fmtMoney(res.breakEvenUnit, reg)}/unit`;
+
+      $('out-total-fees').textContent = fmtMoney(res.totalEtsyFees, reg);
+      $('out-eff-fee-rate').textContent = `${res.effFeeRate.toFixed(1)}% of revenue`;
+      $('out-monthly-100').textContent = fmtMoney(res.netProfit * 100, reg);
+
+      // Itemized rows
+      $('fee-listing').textContent = fmtMoney(res.listingFee, reg);
+      $('fee-transaction').textContent = fmtMoney(res.txFee, reg);
+      $('fee-processing').textContent = fmtMoney(res.procFee, reg);
+
+      $('row-reg-fee').classList.toggle('hidden', reg.regRate <= 0);
+      $('fee-regulatory').textContent = fmtMoney(res.regFee, reg);
+
+      $('row-offsite').classList.toggle('hidden', inp.offsiteRate <= 0);
+      $('lbl-offsite').textContent = `Offsite Ads (${(inp.offsiteRate * 100).toFixed(0)}%)`;
+      $('fee-offsite').textContent = fmtMoney(res.offsiteFee, reg);
+
+      $('row-fx').classList.toggle('hidden', !inp.fxOn);
+      $('fee-fx').textContent = fmtMoney(res.fxFee, reg);
+
+      $('row-share').classList.toggle('hidden', !inp.shareOn);
+      $('fee-share').textContent = `-${fmtMoney(res.shareRefund, reg)}`;
+
+      $('fee-seller-costs').textContent = fmtMoney(res.sellerCosts, reg);
+      const bottomEl = $('fee-net-bottom');
+      bottomEl.textContent = fmtMoney(res.netProfit, reg);
+      bottomEl.className = `tabular ${res.netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      updateChart(res, reg);
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      const isProfit = mode === 'profit';
+      $('tab-profit').className = isProfit
+        ? 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      $('tab-reverse').className = !isProfit
+        ? 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      $('tab-profit').setAttribute('aria-selected', String(isProfit));
+      $('tab-reverse').setAttribute('aria-selected', String(!isProfit));
+      $('wrap-price').classList.toggle('hidden', !isProfit);
+      $('wrap-target-margin').classList.toggle('hidden', isProfit);
+      render();
+    }
+
+    function setProductType(type) {
+      state.productType = type;
+      const isDigital = type === 'digital';
+      $('type-digital').className = isDigital
+        ? 'py-1.5 px-2.5 rounded-md text-xs font-semibold bg-orange-600 text-white shadow-sm transition'
+        : 'py-1.5 px-2.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      $('type-physical').className = !isDigital
+        ? 'py-1.5 px-2.5 rounded-md text-xs font-semibold bg-orange-600 text-white shadow-sm transition'
+        : 'py-1.5 px-2.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      $('wrap-ship-charged').classList.toggle('hidden', isDigital);
+      $('wrap-ship-cost').classList.toggle('hidden', isDigital);
+      render();
+    }
+
+    function renderSkuTable() {
+      const tbody = $('sku-tbody');
+      $('saved-count-nav').textContent = String(state.savedSkus.length);
+      tbody.replaceChildren();
+      if (state.savedSkus.length === 0) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td colspan="8" class="py-6 text-center text-slate-400">No SKUs saved yet. Click "+ Add to SKU Comparison Sheet" above to compare price tiers.</td>';
+        tbody.appendChild(tr);
+        return;
+      }
+      state.savedSkus.forEach((item) => {
+        const tr = document.createElement('tr');
+        const profitClass = item.netProfit >= 0 ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold';
+        tr.innerHTML = `
+          <td class="py-2.5 pr-3 font-medium text-slate-900"></td>
+          <td class="py-2.5 px-2 text-slate-600">${item.region}</td>
+          <td class="py-2.5 px-2 text-slate-600 capitalize">${item.productType}</td>
+          <td class="py-2.5 px-2 text-right tabular">${item.sym}${item.revenue.toFixed(2)}</td>
+          <td class="py-2.5 px-2 text-right tabular text-orange-600">${item.sym}${item.totalEtsyFees.toFixed(2)}</td>
+          <td class="py-2.5 px-2 text-right tabular ${profitClass}">${item.netProfit < 0 ? '-' : ''}${item.sym}${Math.abs(item.netProfit).toFixed(2)}</td>
+          <td class="py-2.5 px-2 text-right tabular">${item.marginPct.toFixed(1)}%</td>
+          <td class="py-2.5 pl-2 text-right"><button type="button" data-del="${item.id}" class="text-xs text-slate-400 hover:text-rose-600 font-semibold">Delete</button></td>
+        `;
+        tr.children[0].textContent = item.sku;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportCsv() {
+      const rows = state.savedSkus.length > 0
+        ? state.savedSkus
+        : (state.lastResult ? [{
+            sku: state.lastResult.inp.sku,
+            region: state.lastResult.inp.reg.code,
+            currency: state.lastResult.inp.reg.currency,
+            productType: state.lastResult.inp.isDigital ? 'digital' : 'physical',
+            unitPrice: state.lastResult.res.pricePerUnit,
+            revenue: state.lastResult.res.revenue,
+            totalEtsyFees: state.lastResult.res.totalEtsyFees,
+            sellerCosts: state.lastResult.res.sellerCosts,
+            netProfit: state.lastResult.res.netProfit,
+            marginPct: state.lastResult.res.marginPct
+          }] : []);
+
+      if (!rows.length) return;
+      const headers = ['SKU', 'Region', 'Currency', 'Type', 'UnitPrice', 'Revenue', 'TotalEtsyFees', 'SellerCosts', 'NetProfit', 'MarginPct'];
+      const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+      const csvLines = [headers.join(',')].concat(
+        rows.map((r) => [
+          esc(r.sku), r.region, r.currency, r.productType,
+          r.unitPrice.toFixed(2), r.revenue.toFixed(2), r.totalEtsyFees.toFixed(2),
+          r.sellerCosts.toFixed(2), r.netProfit.toFixed(2), r.marginPct.toFixed(2)
+        ].join(','))
+      );
+      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'etsy_profit_2026_scenarios.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${rows.length} row(s) to CSV`);
+    }
+
+    function copySummary() {
+      if (!state.lastResult) return;
+      const { inp, res } = state.lastResult;
+      const text = [
+        `Etsy Profit Calculator 2026 (${inp.reg.code} / ${inp.isDigital ? 'Digital' : 'Physical'})`,
+        `SKU: ${inp.sku}`,
+        `Listing Price: ${fmtMoney(res.pricePerUnit, inp.reg)} x ${inp.qty} | Revenue: ${fmtMoney(res.revenue, inp.reg)}`,
+        `Total Etsy Fees: ${fmtMoney(res.totalEtsyFees, inp.reg)} (${res.effFeeRate.toFixed(1)}%)`,
+        `Seller Costs: ${fmtMoney(res.sellerCosts, inp.reg)}`,
+        `Net Profit: ${fmtMoney(res.netProfit, inp.reg)} (${res.marginPct.toFixed(1)}% margin)`
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Summary copied to clipboard')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Summary copied to clipboard'); } catch (_e) { showToast('Copy unavailable'); }
+      document.body.removeChild(ta);
+    }
+
+    // Event Bindings
+    $('tab-profit').addEventListener('click', () => setMode('profit'));
+    $('tab-reverse').addEventListener('click', () => setMode('reverse'));
+    $('type-digital').addEventListener('click', () => setProductType('digital'));
+    $('type-physical').addEventListener('click', () => setProductType('physical'));
+    $('sel-region').addEventListener('change', (e) => { state.region = e.target.value; render(); });
+
+    ['in-sku', 'in-price', 'in-target-margin', 'in-cogs', 'in-ship-charged', 'in-ship-cost', 'in-etsy-ads', 'in-qty', 'in-tax-rate'].forEach((id) => {
+      $(id).addEventListener('input', render);
+    });
+    ['sel-offsite', 'chk-fx', 'chk-share'].forEach((id) => {
+      $(id).addEventListener('change', render);
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        $('in-sku').value = p.sku;
+        $('in-price').value = p.price.toFixed(2);
+        $('in-cogs').value = p.cogs.toFixed(2);
+        $('in-ship-charged').value = p.shipCharged.toFixed(2);
+        $('in-ship-cost').value = p.shipCost.toFixed(2);
+        $('in-etsy-ads').value = p.ads.toFixed(2);
+        $('in-qty').value = String(p.qty);
+        setProductType(p.type);
+        setMode('profit');
+        showToast(`Loaded preset: ${p.sku}`);
+      });
+    });
+
+    $('btn-add-sku').addEventListener('click', () => {
+      if (!state.lastResult) return;
+      const { inp, res } = state.lastResult;
+      state.savedSkus.push({
+        id: String(Date.now()) + Math.random().toString(16).slice(2, 6),
+        sku: inp.sku,
+        region: inp.reg.code,
+        currency: inp.reg.currency,
+        sym: inp.reg.sym,
+        productType: inp.isDigital ? 'digital' : 'physical',
+        unitPrice: res.pricePerUnit,
+        revenue: res.revenue,
+        totalEtsyFees: res.totalEtsyFees,
+        sellerCosts: res.sellerCosts,
+        netProfit: res.netProfit,
+        marginPct: res.marginPct
+      });
+      renderSkuTable();
+      showToast(`Added "${inp.sku}" to comparison sheet`);
+    });
+
+    $('sku-tbody').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-del]');
+      if (!btn) return;
+      state.savedSkus = state.savedSkus.filter((x) => x.id !== btn.dataset.del);
+      renderSkuTable();
+    });
+
+    $('btn-clear-skus').addEventListener('click', () => {
+      state.savedSkus = [];
+      renderSkuTable();
+      showToast('Cleared comparison sheet');
+    });
+
+    $('btn-reset').addEventListener('click', () => {
+      $('in-sku').value = 'Digital Notion Template';
+      $('in-price').value = '14.99';
+      $('in-target-margin').value = '55';
+      $('in-cogs').value = '0.00';
+      $('in-ship-charged').value = '0.00';
+      $('in-ship-cost').value = '0.00';
+      $('in-etsy-ads').value = '0.00';
+      $('in-qty').value = '1';
+      $('sel-offsite').value = '0';
+      $('in-tax-rate').value = '0';
+      $('chk-fx').checked = false;
+      $('chk-share').checked = false;
+      state.region = 'US';
+      $('sel-region').value = 'US';
+      setProductType('digital');
+      setMode('profit');
+      showToast('Reset to defaults');
+    });
+
+    $('btn-export-csv').addEventListener('click', exportCsv);
+    $('btn-export-skus').addEventListener('click', exportCsv);
+    $('btn-copy-summary').addEventListener('click', copySummary);
+
+    $('nav-calc').addEventListener('click', () => $('sec-calc').scrollIntoView({ behavior: 'smooth' }));
+    $('nav-compare').addEventListener('click', () => $('sec-compare').scrollIntoView({ behavior: 'smooth' }));
+    $('nav-faq').addEventListener('click', () => $('sec-faq').scrollIntoView({ behavior: 'smooth' }));
+
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !body.classList.contains('hidden');
+        body.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        icon.textContent = isOpen ? '+' : '-';
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
