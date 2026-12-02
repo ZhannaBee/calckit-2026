@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stripe Fee Calculator Australia 2026 — AUD (A$) Domestic, International &amp; Gross-Up</title>
+  <meta name="description" content="Free Stripe fee calculator Australia 2026 in AUD (A$). Calculate 1.65% + A$0.30 domestic card fees, +1.5% international cards, +2.0% currency conversion, reverse gross-up invoice amounts, and export to CSV.">
+  <meta property="og:title" content="Stripe Fee Calculator Australia 2026 — AUD Net Payout &amp; Reverse Gross-Up">
+  <meta property="og:description" content="Calculate exact 2026 Stripe Australia card fees (1.65% + A$0.30 domestic, +1.5% international, +2.0% FX) or reverse-solve the exact AUD invoice amount to pass fees on.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stripe Fee Calculator Australia 2026",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" },
+    "description": "Free 2026 Stripe Australia fee calculator in AUD (A$) supporting 1.65% + A$0.30 domestic card fees, +1.5% international card surcharge, +2.0% currency conversion, Net Payout and Reverse Gross-Up modes, and CSV export."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "What are Stripe card fees in Australia in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Stripe Australia charges 1.65% + A$0.30 for standard domestic Australian Visa/Mastercard transactions. International cards add +1.5% (3.15% + A$0.30 total), and currency conversion adds another +2.0%."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "Do Stripe Australia fees include GST?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Stripe's published standard pricing in Australia (1.65% + A$0.30 for domestic cards) is GST-inclusive. Australian GST-registered businesses can download monthly tax invoices from the Stripe Dashboard to claim input tax credits."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "How do I calculate the exact Stripe Reverse Gross-Up amount in Australia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To receive an exact target net payout (N) after Stripe Australia fees, charge (N + A$0.30) / (1 - total fee rate). For example, to receive A$100.00 net on a domestic card (1.65% + A$0.30), charge A$101.98."
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 0.6; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">A$</div>
+        <div>
+          <div class="font-bold text-slate-900 leading-tight text-sm sm:text-base">Stripe Fee Calculator Australia <span class="text-indigo-600">2026</span></div>
+          <div class="text-xs text-slate-500 hidden sm:block">AUD (A$) · 1.65% + A$0.30 Domestic · +1.5% Intl · +2.0% FX</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium text-slate-600">
+        <a href="../" class="hover:text-indigo-600 transition px-2 py-1">All Tools</a>
+        <button type="button" id="nav-calc" class="hover:text-indigo-600 transition px-2 py-1">Calculator</button>
+        <button type="button" id="nav-table" class="hover:text-indigo-600 transition px-2 py-1">Fee Table</button>
+        <button type="button" id="nav-faq" class="hover:text-indigo-600 transition px-2 py-1">FAQ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- Hero -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
+          Australia (AUD A$) · 2026 Standard Card Pricing
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          Stripe Fee Calculator Australia 2026
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
+          Calculate exact Australian Stripe processing fees (1.65% + A$0.30 domestic, +1.5% international cards, +2.0% currency conversion) or use Reverse Gross-Up mode to find the exact AUD invoice amount to charge your client.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btn-copy-summary" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-sm">
+          Copy Summary
+        </button>
+        <button type="button" id="btn-stripe-csv" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+          Export CSV
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Calculator -->
+    <section id="sec-calc" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <!-- Left Inputs -->
+      <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <!-- Mode Toggle -->
+        <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1" role="tablist">
+          <button type="button" id="m-forward" role="tab" aria-selected="true" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition">
+            Net Payout (Forward)
+          </button>
+          <button type="button" id="m-reverse" role="tab" aria-selected="false" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+            Reverse Gross-Up (Pass Fee)
+          </button>
+        </div>
+
+        <!-- Fixed Region Strip -->
+        <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="font-semibold text-slate-800">Australia Stripe Account (AUD A$)</span>
+          <span class="font-bold text-indigo-700 tabular">Base: 1.65% + A$0.30</span>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 font-medium">Quick amounts:</span>
+          <button type="button" data-amt="50" class="amt-preset px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 font-medium transition">A$50</button>
+          <button type="button" data-amt="100" class="amt-preset px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 font-medium transition">A$100</button>
+          <button type="button" data-amt="500" class="amt-preset px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 font-medium transition">A$500</button>
+          <button type="button" data-amt="2500" class="amt-preset px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 font-medium transition">A$2,500</button>
+        </div>
+
+        <!-- Amount Input -->
+        <div>
+          <label id="lbl-amt" for="s-amount" class="block text-xs font-semibold text-slate-600 mb-1.5">Charge Amount (A$)</label>
+          <input id="s-amount" type="number" min="0" step="0.01" value="100.00" class="tabular w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-lg font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <!-- Fee Surcharges -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 text-xs sm:text-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Australia Card &amp; FX Options</div>
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <input id="s-intl" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+              <span class="font-medium text-slate-800">International Card</span>
+            </span>
+            <span class="tabular text-xs font-bold text-indigo-600">+1.50%</span>
+          </label>
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <input id="s-fx" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+              <span class="font-medium text-slate-800">Currency Conversion (Non-AUD)</span>
+            </span>
+            <span class="tabular text-xs font-bold text-indigo-600">+2.00%</span>
+          </label>
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <input id="s-manual" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+              <span class="font-medium text-slate-800">Manually Entered Card</span>
+            </span>
+            <span class="tabular text-xs font-bold text-slate-500">+0.50%</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Right Results -->
+      <div class="md:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <div id="out-primary-lbl" class="text-xs font-semibold uppercase tracking-wider text-slate-500">You Receive (Net Payout)</div>
+            <div id="out-primary" class="tabular text-3xl sm:text-4xl font-extrabold text-emerald-600 mt-1">A$98.05</div>
+            <div id="out-mode-hint" class="text-xs text-slate-500 mt-1">After 1.65% + A$0.30 Stripe Australia fee</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+            <div>
+              <div class="text-xs text-slate-500">Total Stripe Fee</div>
+              <div id="out-fee" class="tabular text-xl font-bold text-indigo-600 mt-0.5">A$1.95</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500">Effective Fee Rate</div>
+              <div id="out-rate" class="tabular text-xl font-bold text-slate-900 mt-0.5">1.95%</div>
+            </div>
+          </div>
+
+          <!-- Itemized Breakdown -->
+          <dl class="pt-3 border-t border-slate-100 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between">
+              <dt class="text-slate-600">Domestic Base (1.65%)</dt>
+              <dd id="bd-base" class="tabular font-medium text-slate-900">A$1.65</dd>
+            </div>
+            <div id="row-intl" class="hidden flex justify-between">
+              <dt class="text-slate-600">International Surcharge (+1.5%)</dt>
+              <dd id="bd-intl" class="tabular font-medium text-indigo-700">A$0.00</dd>
+            </div>
+            <div id="row-fx" class="hidden flex justify-between">
+              <dt class="text-slate-600">Currency Conversion (+2.0%)</dt>
+              <dd id="bd-fx" class="tabular font-medium text-indigo-700">A$0.00</dd>
+            </div>
+            <div id="row-manual" class="hidden flex justify-between">
+              <dt class="text-slate-600">Manually Entered (+0.5%)</dt>
+              <dd id="bd-manual" class="tabular font-medium text-slate-700">A$0.00</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-600">Fixed Transaction Fee</dt>
+              <dd id="bd-flat" class="tabular font-medium text-slate-900">A$0.30</dd>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-slate-200 font-bold text-slate-900">
+              <dt>Total Charged to Customer</dt>
+              <dd id="out-gross" class="tabular">A$100.00</dd>
+            </div>
+            <div class="flex justify-between text-emerald-700 font-semibold">
+              <dt>Net Deposited to AU Bank</dt>
+              <dd id="out-net" class="tabular">A$98.05</dd>
+            </div>
+          </dl>
+        </div>
+
+        <button type="button" id="btn-stripe-csv-2" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+          Download Australia Fee Breakdown CSV
+        </button>
+      </div>
+    </section>
+
+    <!-- Reference Comparison Table -->
+    <section id="sec-table" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-1">2026 Stripe Australia Fee Quick Reference (AUD)</h2>
+      <p class="text-xs sm:text-sm text-slate-500 mb-4">Compare standard domestic Australian card fees vs. international cards with currency conversion.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm tabular">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+              <th class="py-2 pr-3">Charge Amount</th>
+              <th class="py-2 px-2 text-right">Domestic Fee (1.65%+A$0.30)</th>
+              <th class="py-2 px-2 text-right">Domestic Net</th>
+              <th class="py-2 px-2 text-right">Intl + FX Fee (5.15%+A$0.30)</th>
+              <th class="py-2 pl-2 text-right">Gross-Up for Domestic Net</th>
+            </tr>
+          </thead>
+          <tbody id="ref-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500 mt-3">
+        Billing outside Australia? Try our <a href="../stripe-fee-calculator/" class="text-indigo-600 hover:underline font-medium">Multi-Country Stripe Calculator (US, UK, AU, CA, IE)</a>.
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="sec-faq" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900">Stripe Australia 2026 FAQ</h2>
+      <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+        <div class="py-2.5">
+          <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-indigo-600" aria-expanded="true">
+            <span>Can Australian businesses legally pass Stripe surcharges to customers?</span>
+            <span class="faq-icon text-slate-400 ml-2">-</span>
+          </button>
+          <div class="faq-body text-slate-600 mt-1.5 leading-relaxed">
+            Under ACCC payment surcharging rules in Australia, businesses may pass on card surcharges only up to their actual cost of acceptance. Use the Reverse Gross-Up mode above to calculate the exact fee amount without overcharging.
+          </div>
+        </div>
+        <div class="py-2.5">
+          <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-indigo-600" aria-expanded="false">
+            <span>Are Stripe Australia fees GST-inclusive?</span>
+            <span class="faq-icon text-slate-400 ml-2">+</span>
+          </button>
+          <div class="faq-body hidden text-slate-600 mt-1.5 leading-relaxed">
+            Yes. Standard Stripe Australia pricing (1.65% + A$0.30 domestic, +1.5% international, +2.0% FX) already includes Australian GST. GST-registered merchants can claim GST credits using Stripe's monthly tax invoice.
+          </div>
+        </div>
+        <div class="py-2.5">
+          <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-indigo-600" aria-expanded="false">
+            <span>When do both +1.5% international and +2.0% FX apply?</span>
+            <span class="faq-icon text-slate-400 ml-2">+</span>
+          </button>
+          <div class="faq-body hidden text-slate-600 mt-1.5 leading-relaxed">
+            If an overseas customer pays with a non-Australian card in a currency that must be converted to AUD for your settlement bank account, both the +1.5% international card fee and +2.0% currency conversion fee apply (total 5.15% + A$0.30).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Clean Monetization CTA -->
+    <section class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Australian SaaS &amp; Freelance Tip</div>
+        <h2 class="text-base sm:text-lg font-bold mt-0.5">Also Selling Digital Downloads or Products Globally?</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Explore our full suite of 2026 seller profit, margin, and fee calculators across Stripe, Etsy, and more.</p>
+      </div>
+      <div class="shrink-0">
+        <a href="../" class="inline-block px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold transition">
+          Browse All CalcKit Tools &rarr;
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-4 border-t border-slate-200">
+      Stripe Fee Calculator Australia 2026 · Standard published AUD card pricing (not affiliated with Stripe, Inc.).
+    </footer>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const AU = { sym: 'A$', base: 0.0165, flat: 0.30, intl: 0.015, fx: 0.020, manual: 0.005 };
+    let mode = 'forward';
+    let lastResult = null;
+    let toastTimer = null;
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function fmtAud(v) {
+      return `A$${Math.max(0, v).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function calc() {
+      const amt = Math.max(0, parseFloat($('s-amount').value) || 0);
+      const intlOn = $('s-intl').checked;
+      const fxOn = $('s-fx').checked;
+      const manualOn = $('s-manual').checked;
+
+      const pct = AU.base + (intlOn ? AU.intl : 0) + (fxOn ? AU.fx : 0) + (manualOn ? AU.manual : 0);
+      let gross = amt, fee = 0, net = 0;
+
+      if (mode === 'forward') {
+        fee = amt > 0 ? amt * pct + AU.flat : 0;
+        net = Math.max(0, amt - fee);
+        $('out-primary-lbl').textContent = 'You Receive (Net Payout)';
+        $('out-primary').textContent = fmtAud(net);
+        $('out-primary').className = 'tabular text-3xl sm:text-4xl font-extrabold text-emerald-600 mt-1';
+        $('out-mode-hint').textContent = `After ${(pct * 100).toFixed(2)}% + A$0.30 Stripe Australia fee`;
+      } else {
+        gross = amt > 0 ? (amt + AU.flat) / (1 - pct) : 0;
+        fee = gross - amt;
+        net = amt;
+        $('out-primary-lbl').textContent = 'Exact Invoice Amount to Charge';
+        $('out-primary').textContent = fmtAud(gross);
+        $('out-primary').className = 'tabular text-3xl sm:text-4xl font-extrabold text-indigo-600 mt-1';
+        $('out-mode-hint').textContent = `Includes ${(pct * 100).toFixed(2)}% + A$0.30 so you net exactly ${fmtAud(net)}`;
+      }
+
+      const eff = gross > 0 ? (fee / gross) * 100 : 0;
+      const baseFee = gross * AU.base;
+      const intlFee = intlOn ? gross * AU.intl : 0;
+      const fxFee = fxOn ? gross * AU.fx : 0;
+      const manualFee = manualOn ? gross * AU.manual : 0;
+      const flatFee = gross > 0 ? AU.flat : 0;
+
+      $('out-fee').textContent = fmtAud(fee);
+      $('out-rate').textContent = `${eff.toFixed(2)}%`;
+      $('bd-base').textContent = fmtAud(baseFee);
+      $('row-intl').classList.toggle('hidden', !intlOn);
+      $('bd-intl').textContent = fmtAud(intlFee);
+      $('row-fx').classList.toggle('hidden', !fxOn);
+      $('bd-fx').textContent = fmtAud(fxFee);
+      $('row-manual').classList.toggle('hidden', !manualOn);
+      $('bd-manual').textContent = fmtAud(manualFee);
+      $('bd-flat').textContent = fmtAud(flatFee);
+      $('out-gross').textContent = fmtAud(gross);
+      $('out-net').textContent = fmtAud(net);
+
+      lastResult = { mode, gross, fee, net, eff, baseFee, intlFee, fxFee, manualFee, flatFee, pct };
+    }
+
+    function renderRefTable() {
+      const amounts = [20, 50, 100, 500, 1000];
+      const tbody = $('ref-tbody');
+      tbody.replaceChildren();
+      amounts.forEach((a) => {
+        const domFee = a * AU.base + AU.flat;
+        const domNet = a - domFee;
+        const intlFxFee = a * (AU.base + AU.intl + AU.fx) + AU.flat;
+        const grossUp = (a + AU.flat) / (1 - AU.base);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2.5 pr-3 font-semibold text-slate-900">${fmtAud(a)}</td>
+          <td class="py-2.5 px-2 text-right text-indigo-600">${fmtAud(domFee)}</td>
+          <td class="py-2.5 px-2 text-right text-emerald-600 font-semibold">${fmtAud(domNet)}</td>
+          <td class="py-2.5 px-2 text-right text-slate-700">${fmtAud(intlFxFee)}</td>
+          <td class="py-2.5 pl-2 text-right font-semibold text-slate-900">${fmtAud(grossUp)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportCsv() {
+      if (!lastResult) return;
+      const r = lastResult;
+      const csv = '\uFEFFCountry,Currency,Mode,GrossCharge_AUD,DomesticBase_AUD,IntlSurcharge_AUD,FXFee_AUD,ManualFee_AUD,FixedFee_AUD,TotalStripeFee_AUD,NetPayout_AUD,EffectiveRatePct\n' +
+        `AU,AUD,${r.mode},${r.gross.toFixed(2)},${r.baseFee.toFixed(2)},${r.intlFee.toFixed(2)},${r.fxFee.toFixed(2)},${r.manualFee.toFixed(2)},${r.flatFee.toFixed(2)},${r.fee.toFixed(2)},${r.net.toFixed(2)},${r.eff.toFixed(2)}`;
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'stripe_australia_fee_2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported Stripe Australia CSV');
+    }
+
+    function copySummary() {
+      if (!lastResult) return;
+      const r = lastResult;
+      const text = [
+        `Stripe Australia Fee Calculator 2026 (${r.mode === 'forward' ? 'Net Payout' : 'Reverse Gross-Up'})`,
+        `Gross Charge: ${fmtAud(r.gross)} | Stripe Fee: ${fmtAud(r.fee)} (${r.eff.toFixed(2)}%)`,
+        `Net Payout to AU Bank: ${fmtAud(r.net)}`
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Summary copied to clipboard')).catch(() => showToast('Copy unavailable'));
+      } else {
+        showToast('Copy unavailable');
+      }
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isFwd = mode === 'forward';
+      $('m-forward').className = isFwd
+        ? 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      $('m-reverse').className = !isFwd
+        ? 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition'
+        : 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      $('m-forward').setAttribute('aria-selected', String(isFwd));
+      $('m-reverse').setAttribute('aria-selected', String(!isFwd));
+      $('lbl-amt').textContent = isFwd ? 'Charge Amount (A$)' : 'Desired Net Payout (A$)';
+      calc();
+    }
+
+    $('m-forward').addEventListener('click', () => setMode('forward'));
+    $('m-reverse').addEventListener('click', () => setMode('reverse'));
+    ['s-intl', 's-fx', 's-manual'].forEach((id) => $(id).addEventListener('change', calc));
+    $('s-amount').addEventListener('input', calc);
+
+    document.querySelectorAll('.amt-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('s-amount').value = Number(btn.dataset.amt).toFixed(2);
+        calc();
+      });
+    });
+
+    $('btn-stripe-csv').addEventListener('click', exportCsv);
+    $('btn-stripe-csv-2').addEventListener('click', exportCsv);
+    $('btn-copy-summary').addEventListener('click', copySummary);
+    $('nav-calc').addEventListener('click', () => $('sec-calc').scrollIntoView({ behavior: 'smooth' }));
+    $('nav-table').addEventListener('click', () => $('sec-table').scrollIntoView({ behavior: 'smooth' }));
+    $('nav-faq').addEventListener('click', () => $('sec-faq').scrollIntoView({ behavior: 'smooth' }));
+
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !body.classList.contains('hidden');
+        body.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        icon.textContent = isOpen ? '+' : '-';
+      });
+    });
+
+    renderRefTable();
+    calc();
+  </script>
+</body>
+</html>

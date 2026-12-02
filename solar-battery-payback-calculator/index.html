@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Battery Payback Period Calculator 2026 — Solar + Battery vs. Solar Only ROI</title>
+  <meta name="description" content="Free 2026 solar battery payback period calculator. Compare solar + battery vs. solar-only payback years, 15-year cumulative net savings, self-consumption impact, and export cash flow curves to CSV.">
+  <meta property="og:title" content="Solar Battery Payback Period Calculator 2026 — Solar + Battery vs. Solar Only">
+  <meta property="og:description" content="Model upfront costs, tax credits, utility rate inflation, self-consumption, and export tariffs to find your exact solar battery payback period and 15-year net savings.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Solar Battery Payback Period Calculator 2026",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free interactive solar battery payback period calculator comparing solar + battery storage vs. solar-only systems over 15 years with Chart.js cash flow curves and CSV export."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@context": "https://schema.org",
+        "name": "How long is the payback period for a solar battery?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most residential solar + battery systems pay back in 7 to 12 years depending on utility rates, export feed-in tariffs, tax credits or rebates, and how much solar generation you self-consume instead of exporting at low rates."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "name": "When does adding a solar battery beat solar-only financially?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Adding a battery produces higher 15-year cumulative savings and often a faster payback when your utility's excess power export rate (feed-in tariff) is significantly lower than your retail electricity rate, such as under NEM 3.0 or time-of-use billing."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "name": "How does self-consumption rate affect solar battery ROI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Without a battery, typical households directly use about 30% to 40% of daytime solar generation and export the rest. A battery raises self-consumption to 70%–85%, letting you offset expensive retail electricity rates rather than selling surplus power cheaply to the grid."
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 0.6; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center text-lg shadow-sm">S</div>
+        <div>
+          <div class="font-bold text-slate-900 leading-tight text-sm sm:text-base">Solar Battery Payback Calculator <span class="text-amber-600">2026</span></div>
+          <div class="text-xs text-slate-500 hidden sm:block">Solar + Battery vs. Solar-Only · 15-Year Cumulative Cash Flow</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium text-slate-600">
+        <a href="../" class="hover:text-amber-600 transition px-2 py-1">All Tools</a>
+        <button type="button" id="nav-calc" class="hover:text-amber-600 transition px-2 py-1">Calculator</button>
+        <button type="button" id="nav-table" class="hover:text-amber-600 transition px-2 py-1">15-Yr Table</button>
+        <button type="button" id="nav-faq" class="hover:text-amber-600 transition px-2 py-1">FAQ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- Hero -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 mb-2">
+          Home Energy Storage ROI Model
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          Solar Battery Payback Period Calculator
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
+          Compare solar + battery storage against a solar-only installation. Model government rebates, utility inflation, self-consumption, and excess export feed-in tariffs across a 15-year cash flow curve.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btn-copy-summary" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-sm">
+          Copy Summary
+        </button>
+        <button type="button" id="btn-export-csv" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+          Export 15-Yr CSV
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Calculator Grid -->
+    <section id="sec-calc" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Inputs -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-900">System &amp; Utility Inputs</h2>
+          <button type="button" id="btn-reset" class="text-xs font-medium text-slate-500 hover:text-slate-800">Reset Defaults</button>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-slate-500 font-medium">Presets:</span>
+          <button type="button" data-preset="nem3" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-700 font-medium transition">Low Export (NEM 3.0)</button>
+          <button type="button" data-preset="standard" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-700 font-medium transition">Standard 8kW + 13.5kWh</button>
+          <button type="button" data-preset="netmeter" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-700 font-medium transition">High Export (1:1 Net)</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="in-solar-cost" class="block text-xs font-semibold text-slate-600 mb-1">Solar System Cost ($)</label>
+            <input id="in-solar-cost" type="number" min="0" step="500" value="18000" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="in-battery-cost" class="block text-xs font-semibold text-slate-600 mb-1">Battery Add-on Cost ($)</label>
+            <input id="in-battery-cost" type="number" min="0" step="500" value="10500" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="in-rebate" class="block text-xs font-semibold text-slate-600 mb-1">Gov. Rebate / Tax Credit (%)</label>
+            <input id="in-rebate" type="number" min="0" max="80" step="1" value="30" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="in-monthly-bill" class="block text-xs font-semibold text-slate-600 mb-1">Avg. Monthly Electric Bill ($)</label>
+            <input id="in-monthly-bill" type="number" min="10" step="10" value="240" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="in-escalation" class="block text-xs font-semibold text-slate-600 mb-1">Annual Rate Escalation (%)</label>
+            <input id="in-escalation" type="number" min="0" max="15" step="0.5" value="4.5" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="in-self-consumption" class="block text-xs font-semibold text-slate-600 mb-1">Self-Consumption w/ Battery (%)</label>
+            <input id="in-self-consumption" type="number" min="10" max="100" step="1" value="80" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="in-export-rate" class="block text-xs font-semibold text-slate-600 mb-1">Excess Export Tariff ($/kWh)</label>
+            <input id="in-export-rate" type="number" min="0" max="1" step="0.01" value="0.06" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="in-retail-rate" class="block text-xs font-semibold text-slate-600 mb-1">Current Retail Tariff ($/kWh)</label>
+            <input id="in-retail-rate" type="number" min="0.05" max="1.5" step="0.01" value="0.24" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <label for="in-solar-only-sc" class="font-semibold text-slate-600">Solar-Only Direct Self-Consumption Baseline (%)</label>
+            <span id="lbl-solar-only-sc" class="tabular font-bold text-slate-800">35%</span>
+          </div>
+          <input id="in-solar-only-sc" type="range" min="15" max="60" step="1" value="35" class="w-full accent-amber-500 cursor-pointer">
+          <p class="text-[11px] text-slate-400 mt-1">Typical homes without storage directly consume ~30–40% of daytime solar generation and export the rest to the grid.</p>
+        </div>
+      </div>
+
+      <!-- Right: Dashboard + Chart -->
+      <div class="lg:col-span-7 space-y-5">
+        <!-- Comparison KPI Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Solar + Battery Card -->
+          <div class="bg-white rounded-2xl border-2 border-amber-400 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Solar + Battery</span>
+              <span id="badge-winner-batt" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Higher 15-Yr Savings</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <div id="out-payback-batt" class="tabular text-3xl font-extrabold text-slate-900">7.3 yrs</div>
+              <span class="text-xs text-slate-500">payback period</span>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <div class="text-slate-500">15-Yr Net Savings</div>
+                <div id="out-net15-batt" class="tabular text-base font-bold text-emerald-600 mt-0.5">$28,940</div>
+              </div>
+              <div>
+                <div class="text-slate-500">Net Upfront Cost</div>
+                <div id="out-cost-batt" class="tabular text-base font-bold text-slate-800 mt-0.5">$19,950</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Solar Only Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Solar Only (No Battery)</span>
+              <span id="badge-winner-solar" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Higher 15-Yr Savings</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <div id="out-payback-solar" class="tabular text-3xl font-extrabold text-slate-900">7.6 yrs</div>
+              <span class="text-xs text-slate-500">payback period</span>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <div class="text-slate-500">15-Yr Net Savings</div>
+                <div id="out-net15-solar" class="tabular text-base font-bold text-slate-900 mt-0.5">$17,320</div>
+              </div>
+              <div>
+                <div class="text-slate-500">Net Upfront Cost</div>
+                <div id="out-cost-solar" class="tabular text-base font-bold text-slate-800 mt-0.5">$12,600</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Metrics Strip -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Battery 15-Yr Advantage</div>
+            <div id="out-batt-advantage" class="tabular text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">+$11,620</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Yr 1 Savings (w/ Batt)</div>
+            <div id="out-yr1-batt" class="tabular text-base sm:text-lg font-bold text-slate-900 mt-0.5">$2,448</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Est. Annual Usage</div>
+            <div id="out-annual-kwh" class="tabular text-base sm:text-lg font-bold text-slate-900 mt-0.5">12,000 kWh</div>
+          </div>
+        </div>
+
+        <!-- Chart.js Cumulative Cash Flow Curve -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">15-Year Cumulative Net Cash Flow Curve</h2>
+              <p class="text-xs text-slate-500">Where each curve crosses $0 is the exact payback break-even point.</p>
+            </div>
+            <span id="out-verdict-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Battery Pays Off Faster</span>
+          </div>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="cashflow-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15-Year Cash Flow Table -->
+    <section id="sec-table" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">15-Year Cumulative Cash Flow Schedule</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Annual savings include utility rate escalation on self-consumed power plus grid export credits.</p>
+        </div>
+        <button type="button" id="btn-export-csv-2" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition self-start sm:self-auto">
+          Download Schedule CSV
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+              <th class="py-2.5 pr-3">Year</th>
+              <th class="py-2.5 px-2 text-right">Retail Rate</th>
+              <th class="py-2.5 px-2 text-right">Solar+Batt Annual</th>
+              <th class="py-2.5 px-2 text-right">Solar+Batt Cumulative</th>
+              <th class="py-2.5 px-2 text-right">Solar-Only Annual</th>
+              <th class="py-2.5 pl-2 text-right">Solar-Only Cumulative</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody" class="divide-y divide-slate-100 tabular"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ & Methodology -->
+    <section id="sec-faq" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">How This Payback Model Works</h2>
+        <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc pl-5 leading-relaxed">
+          <li><strong>Net Upfront Cost:</strong> Applies your government rebate / tax credit percentage to both solar and battery installation costs.</li>
+          <li><strong>Self-Consumption Value:</strong> Energy consumed directly or stored in the battery offsets your retail electricity tariff, which compounds every year by your escalation rate.</li>
+          <li><strong>Surplus Export Credits:</strong> Remaining solar generation is credited at your excess export / feed-in tariff ($/kWh).</li>
+          <li><strong>Solar-Only Comparison:</strong> Uses the daytime self-consumption baseline slider (default 35%) so you can isolate the true incremental ROI of adding battery storage.</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-amber-600" aria-expanded="true">
+              <span>How long is the payback period for a solar battery?</span>
+              <span class="faq-icon text-slate-400 ml-2">-</span>
+            </button>
+            <div class="faq-body text-slate-600 mt-1.5 leading-relaxed">
+              Typically 7 to 12 years. In areas with low export tariffs (like California NEM 3.0 or Australia low FiT) and high retail electricity rates, batteries can cut overall payback time and generate thousands more over 15 years.
+            </div>
+          </div>
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-amber-600" aria-expanded="false">
+              <span>What if my utility offers 1:1 net metering?</span>
+              <span class="faq-icon text-slate-400 ml-2">+</span>
+            </button>
+            <div class="faq-body hidden text-slate-600 mt-1.5 leading-relaxed">
+              If your export tariff equals your retail rate, the grid effectively acts as a free battery. Solar-only will pay back faster, and a home battery is mainly purchased for blackout backup resilience.
+            </div>
+          </div>
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-amber-600" aria-expanded="false">
+              <span>Does the calculator include battery replacement?</span>
+              <span class="faq-icon text-slate-400 ml-2">+</span>
+            </button>
+            <div class="faq-body hidden text-slate-600 mt-1.5 leading-relaxed">
+              Modern LFP home batteries carry 10–15 year warranties (6,000+ cycles). This model tracks a 15-year cash flow window with zero replacement assumed during the warranty horizon.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Clean Monetization CTA Slot -->
+    <section class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">Solar Installer Checklist · Free Resource</div>
+        <h2 class="text-base sm:text-lg font-bold mt-0.5">Comparing 3 Solar + Battery Quotes?</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Export your 15-year CSV cash flow above and compare installer quotes side by side before signing a contract.</p>
+      </div>
+      <div class="shrink-0">
+        <a href="#sec-calc" class="inline-block px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold transition">
+          Run Another Quote &uarr;
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-4 border-t border-slate-200">
+      Solar Battery Payback Calculator 2026 · CalcKit 2026 Independent Financial Utility · Estimates vary by utility tariff and shading.
+    </footer>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const PRESETS = {
+      nem3: { solar: 18000, batt: 10500, rebate: 30, bill: 260, esc: 5.0, sc: 82, exportRate: 0.05, retailRate: 0.32, solarOnlySc: 32 },
+      standard: { solar: 18000, batt: 10500, rebate: 30, bill: 240, esc: 4.5, sc: 80, exportRate: 0.06, retailRate: 0.24, solarOnlySc: 35 },
+      netmeter: { solar: 18000, batt: 10500, rebate: 30, bill: 210, esc: 3.5, sc: 78, exportRate: 0.18, retailRate: 0.18, solarOnlySc: 35 }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let cfChart = null;
+    let lastModel = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function fmtUsd(n) {
+      const sign = n < 0 ? '-' : '';
+      return `${sign}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
+    }
+
+    function fmtPayback(yrs) {
+      if (yrs === null) return '>25 yrs';
+      return `${yrs.toFixed(1)} yrs`;
+    }
+
+    function readInputs() {
+      const solarCost = Math.max(0, parseFloat($('in-solar-cost').value) || 0);
+      const batteryCost = Math.max(0, parseFloat($('in-battery-cost').value) || 0);
+      const rebatePct = Math.min(95, Math.max(0, parseFloat($('in-rebate').value) || 0));
+      const monthlyBill = Math.max(0, parseFloat($('in-monthly-bill').value) || 0);
+      const escPct = Math.max(0, parseFloat($('in-escalation').value) || 0);
+      const scBattPct = Math.min(100, Math.max(0, parseFloat($('in-self-consumption').value) || 0));
+      const exportRate = Math.max(0, parseFloat($('in-export-rate').value) || 0);
+      const retailRate = Math.max(0.01, parseFloat($('in-retail-rate').value) || 0.24);
+      const solarOnlyScPct = Math.min(scBattPct, Math.max(0, parseFloat($('in-solar-only-sc').value) || 35));
+      return { solarCost, batteryCost, rebatePct, monthlyBill, escPct, scBattPct, exportRate, retailRate, solarOnlyScPct };
+    }
+
+    function simulate(inp) {
+      const rebateMult = 1 - inp.rebatePct / 100;
+      const netCostSolar = inp.solarCost * rebateMult;
+      const netCostBatt = (inp.solarCost + inp.batteryCost) * rebateMult;
+
+      const annualKwh = (inp.monthlyBill * 12) / inp.retailRate;
+      const scBatt = inp.scBattPct / 100;
+      const scSolar = inp.solarOnlyScPct / 100;
+      const esc = inp.escPct / 100;
+
+      let cumBatt = -netCostBatt;
+      let cumSolar = -netCostSolar;
+      let paybackBatt = netCostBatt <= 0 ? 0 : null;
+      let paybackSolar = netCostSolar <= 0 ? 0 : null;
+
+      const rows = [{
+        year: 0,
+        retailRate: inp.retailRate,
+        annualBatt: -netCostBatt,
+        cumBatt,
+        annualSolar: -netCostSolar,
+        cumSolar
+      }];
+
+      for (let y = 1; y <= 25; y++) {
+        const rateY = inp.retailRate * Math.pow(1 + esc, y - 1);
+        const annualBatt = annualKwh * scBatt * rateY + annualKwh * (1 - scBatt) * inp.exportRate;
+        const annualSolar = annualKwh * scSolar * rateY + annualKwh * (1 - scSolar) * inp.exportRate;
+
+        const prevBatt = cumBatt;
+        const prevSolar = cumSolar;
+        cumBatt += annualBatt;
+        cumSolar += annualSolar;
+
+        if (paybackBatt === null && cumBatt >= 0 && annualBatt > 0) {
+          paybackBatt = (y - 1) + Math.abs(prevBatt) / annualBatt;
+        }
+        if (paybackSolar === null && cumSolar >= 0 && annualSolar > 0) {
+          paybackSolar = (y - 1) + Math.abs(prevSolar) / annualSolar;
+        }
+
+        if (y <= 15) {
+          rows.push({ year: y, retailRate: rateY, annualBatt, cumBatt, annualSolar, cumSolar });
+        }
+      }
+
+      const yr15 = rows[15];
+      return {
+        inp,
+        annualKwh,
+        netCostSolar,
+        netCostBatt,
+        paybackBatt,
+        paybackSolar,
+        net15Batt: yr15.cumBatt,
+        net15Solar: yr15.cumSolar,
+        yr1Batt: rows[1].annualBatt,
+        yr1Solar: rows[1].annualSolar,
+        rows
+      };
+    }
+
+    function updateChart(model) {
+      const labels = model.rows.map((r) => `Yr ${r.year}`);
+      const dataBatt = model.rows.map((r) => Math.round(r.cumBatt));
+      const dataSolar = model.rows.map((r) => Math.round(r.cumSolar));
+      const zeroLine = model.rows.map(() => 0);
+
+      const ctx = $('cashflow-chart').getContext('2d');
+      if (!cfChart) {
+        cfChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Solar + Battery',
+                data: dataBatt,
+                borderColor: '#d97706',
+                backgroundColor: 'rgba(217, 119, 6, 0.10)',
+                borderWidth: 3,
+                tension: 0.25,
+                fill: true,
+                pointRadius: 2.5
+              },
+              {
+                label: 'Solar Only',
+                data: dataSolar,
+                borderColor: '#475569',
+                backgroundColor: 'transparent',
+                borderWidth: 2.5,
+                borderDash: [6, 4],
+                tension: 0.25,
+                fill: false,
+                pointRadius: 2.5
+              },
+              {
+                label: 'Break-Even ($0)',
+                data: zeroLine,
+                borderColor: '#10b981',
+                borderWidth: 1.5,
+                borderDash: [3, 3],
+                pointRadius: 0,
+                fill: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 14, padding: 14, font: { family: 'Inter', size: 12 } } },
+              tooltip: {
+                callbacks: {
+                  label: (item) => ` ${item.dataset.label}: ${fmtUsd(item.raw)}`
+                }
+              }
+            },
+            scales: {
+              y: {
+                ticks: {
+                  font: { family: 'Inter', size: 11 },
+                  callback: (v) => (v < 0 ? `-$${Math.abs(v / 1000).toFixed(0)}k` : `$${(v / 1000).toFixed(0)}k`)
+                },
+                grid: { color: '#f1f5f9' }
+              },
+              x: {
+                ticks: { font: { family: 'Inter', size: 11 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      } else {
+        cfChart.data.labels = labels;
+        cfChart.data.datasets[0].data = dataBatt;
+        cfChart.data.datasets[1].data = dataSolar;
+        cfChart.data.datasets[2].data = zeroLine;
+        cfChart.update();
+      }
+    }
+
+    function renderTable(model) {
+      const tbody = $('schedule-tbody');
+      tbody.replaceChildren();
+      model.rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        const battCls = r.cumBatt >= 0 ? 'text-emerald-600 font-semibold' : 'text-rose-600';
+        const solCls = r.cumSolar >= 0 ? 'text-emerald-600 font-semibold' : 'text-slate-600';
+        tr.innerHTML = `
+          <td class="py-2 pr-3 font-semibold text-slate-900">Year ${r.year}</td>
+          <td class="py-2 px-2 text-right text-slate-600">$${r.retailRate.toFixed(3)}/kWh</td>
+          <td class="py-2 px-2 text-right text-slate-800">${fmtUsd(r.annualBatt)}</td>
+          <td class="py-2 px-2 text-right ${battCls}">${fmtUsd(r.cumBatt)}</td>
+          <td class="py-2 px-2 text-right text-slate-600">${fmtUsd(r.annualSolar)}</td>
+          <td class="py-2 pl-2 text-right ${solCls}">${fmtUsd(r.cumSolar)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function render() {
+      const inp = readInputs();
+      $('lbl-solar-only-sc').textContent = `${inp.solarOnlyScPct}%`;
+      const model = simulate(inp);
+      lastModel = model;
+
+      $('out-payback-batt').textContent = fmtPayback(model.paybackBatt);
+      $('out-payback-solar').textContent = fmtPayback(model.paybackSolar);
+
+      const net15BattEl = $('out-net15-batt');
+      net15BattEl.textContent = fmtUsd(model.net15Batt);
+      net15BattEl.className = `tabular text-base font-bold mt-0.5 ${model.net15Batt >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      const net15SolarEl = $('out-net15-solar');
+      net15SolarEl.textContent = fmtUsd(model.net15Solar);
+      net15SolarEl.className = `tabular text-base font-bold mt-0.5 ${model.net15Solar >= 0 ? 'text-slate-900' : 'text-rose-600'}`;
+
+      $('out-cost-batt').textContent = fmtUsd(model.netCostBatt);
+      $('out-cost-solar').textContent = fmtUsd(model.netCostSolar);
+
+      const adv = model.net15Batt - model.net15Solar;
+      const advEl = $('out-batt-advantage');
+      advEl.textContent = `${adv >= 0 ? '+' : ''}${fmtUsd(adv)}`;
+      advEl.className = `tabular text-base sm:text-lg font-extrabold mt-0.5 ${adv >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      $('out-yr1-batt').textContent = fmtUsd(model.yr1Batt);
+      $('out-annual-kwh').textContent = `${Math.round(model.annualKwh).toLocaleString('en-US')} kWh`;
+
+      const battWins = adv >= 0;
+      $('badge-winner-batt').classList.toggle('hidden', !battWins);
+      $('badge-winner-solar').classList.toggle('hidden', battWins);
+      $('out-verdict-pill').textContent = battWins
+        ? `Battery Adds +${fmtUsd(adv)} Over 15 Yrs`
+        : `Solar-Only Leads by ${fmtUsd(Math.abs(adv))} Over 15 Yrs`;
+
+      updateChart(model);
+      renderTable(model);
+    }
+
+    function exportCsv() {
+      if (!lastModel) return;
+      const headers = ['Year', 'RetailTariff_USD_kWh', 'SolarPlusBattery_Annual_USD', 'SolarPlusBattery_Cumulative_USD', 'SolarOnly_Annual_USD', 'SolarOnly_Cumulative_USD'];
+      const lines = [headers.join(',')].concat(
+        lastModel.rows.map((r) => [
+          r.year,
+          r.retailRate.toFixed(4),
+          r.annualBatt.toFixed(2),
+          r.cumBatt.toFixed(2),
+          r.annualSolar.toFixed(2),
+          r.cumSolar.toFixed(2)
+        ].join(','))
+      );
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'solar_battery_payback_15yr_2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported 15-year cash flow CSV');
+    }
+
+    function copySummary() {
+      if (!lastModel) return;
+      const m = lastModel;
+      const text = [
+        'Solar Battery Payback Calculator 2026 Summary',
+        `Solar + Battery: Payback ${fmtPayback(m.paybackBatt)} | 15-Yr Net Savings ${fmtUsd(m.net15Batt)} (Net Cost ${fmtUsd(m.netCostBatt)})`,
+        `Solar Only: Payback ${fmtPayback(m.paybackSolar)} | 15-Yr Net Savings ${fmtUsd(m.net15Solar)} (Net Cost ${fmtUsd(m.netCostSolar)})`,
+        `15-Yr Battery Advantage: ${m.net15Batt - m.net15Solar >= 0 ? '+' : ''}${fmtUsd(m.net15Batt - m.net15Solar)}`
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Summary copied to clipboard')).catch(() => showToast('Copy unavailable'));
+      } else {
+        showToast('Copy unavailable');
+      }
+    }
+
+    ['in-solar-cost', 'in-battery-cost', 'in-rebate', 'in-monthly-bill', 'in-escalation', 'in-self-consumption', 'in-export-rate', 'in-retail-rate', 'in-solar-only-sc'].forEach((id) => {
+      $(id).addEventListener('input', render);
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        $('in-solar-cost').value = p.solar;
+        $('in-battery-cost').value = p.batt;
+        $('in-rebate').value = p.rebate;
+        $('in-monthly-bill').value = p.bill;
+        $('in-escalation').value = p.esc;
+        $('in-self-consumption').value = p.sc;
+        $('in-export-rate').value = p.exportRate;
+        $('in-retail-rate').value = p.retailRate;
+        $('in-solar-only-sc').value = p.solarOnlySc;
+        render();
+        showToast(`Loaded preset: ${btn.textContent}`);
+      });
+    });
+
+    $('btn-reset').addEventListener('click', () => {
+      const p = PRESETS.standard;
+      $('in-solar-cost').value = p.solar;
+      $('in-battery-cost').value = p.batt;
+      $('in-rebate').value = p.rebate;
+      $('in-monthly-bill').value = p.bill;
+      $('in-escalation').value = p.esc;
+      $('in-self-consumption').value = p.sc;
+      $('in-export-rate').value = p.exportRate;
+      $('in-retail-rate').value = p.retailRate;
+      $('in-solar-only-sc').value = p.solarOnlySc;
+      render();
+      showToast('Reset to defaults');
+    });
+
+    $('btn-export-csv').addEventListener('click', exportCsv);
+    $('btn-export-csv-2').addEventListener('click', exportCsv);
+    $('btn-copy-summary').addEventListener('click', copySummary);
+    $('nav-calc').addEventListener('click', () => $('sec-calc').scrollIntoView({ behavior: 'smooth' }));
+    $('nav-table').addEventListener('click', () => $('sec-table').scrollIntoView({ behavior: 'smooth' }));
+    $('nav-faq').addEventListener('click', () => $('sec-faq').scrollIntoView({ behavior: 'smooth' }));
+
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !body.classList.contains('hidden');
+        body.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        icon.textContent = isOpen ? '+' : '-';
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

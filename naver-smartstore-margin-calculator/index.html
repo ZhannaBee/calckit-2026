@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>네이버 스마트스토어 마진 수수료 계산기 2026 — Npay·판매수수료·손익분기 ROAS</title>
+  <meta name="description" content="2026년 최신 네이버 스마트스토어 마진 수수료 계산기. 매출 등급별 Npay 주문관리수수료(1.947%~3.630%, VAT 포함)와 유입 경로별 판매수수료(3.0%/1.0%, 브랜드스토어 4.0%/2.0%), 배송비, 광고비 기반 건당 순수익과 손익분기 ROAS를 즉시 계산하고 CSV로 내보내세요.">
+  <meta property="og:title" content="네이버 스마트스토어 마진 수수료 계산기 2026">
+  <meta property="og:description" content="2026년 최신 Npay 등급별 수수료와 판매수수료(스마트스토어·브랜드스토어), 배송비, 광고비를 반영해 건당 순수익·순마진율·손익분기 ROAS를 바로 계산하세요.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "네이버 스마트스토어 마진 수수료 계산기 2026",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "2026년 최신 네이버 스마트스토어 Npay 주문관리수수료(영세 1.947%~일반 3.630%, VAT 포함) 및 판매수수료(기본 유입 3.0%, 마케팅 링크 1.0%, 브랜드스토어 4.0%/2.0%)를 반영한 순수익·순마진율·손익분기 ROAS 계산기 및 CSV 내보내기 도구."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "2026년 네이버 스마트스토어 Npay 수수료는 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년 Npay 주문관리수수료(VAT 포함, 상품가+고객부담 배송비 적용)는 영세(3억 이하) 1.947%, 중소1(3~5억) 2.565%, 중소2(5~10억) 2.730%, 중소3(10~30억) 3.005%, 일반/신규 3.630%입니다."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "스마트스토어 판매수수료 3.0%와 1.0% 차이는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년 스마트스토어 판매수수료(VAT 포함, 상품가 적용)는 네이버 쇼핑·검색 등 기본 유입 시 3.0%, 판매자가 직접 생성한 마케팅 링크·외부 광고를 통한 유입 시 1.0%가 적용됩니다. 브랜드스토어는 기본 유입 4.0%, 마케팅 링크 유입 2.0%입니다."
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Question",
+        "name": "스마트스토어 손익분기 ROAS는 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "손익분기 ROAS는 (판매가 ÷ 광고비 차감 전 공헌이익) × 100으로 계산합니다. 실제 광고 캠페인 ROAS가 손익분기 ROAS보다 높아야 광고비 차감 후 순이익이 발생합니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 0.6; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center text-base shadow-sm">N</div>
+        <div>
+          <div class="font-bold text-slate-900 leading-tight text-sm sm:text-base">네이버 스마트스토어 마진 계산기 <span class="text-emerald-600">2026</span></div>
+          <div class="text-xs text-slate-500 hidden sm:block">Npay 등급별 수수료 · 판매수수료 · 손익분기 ROAS</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium text-slate-600">
+        <a href="../" class="hover:text-emerald-600 transition px-2 py-1">전체 도구</a>
+        <button type="button" id="nav-calc" class="hover:text-emerald-600 transition px-2 py-1">계산기</button>
+        <button type="button" id="nav-rates" class="hover:text-emerald-600 transition px-2 py-1">2026 요율표</button>
+        <button type="button" id="nav-faq" class="hover:text-emerald-600 transition px-2 py-1">FAQ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- Hero -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+          2026년 최신 스마트스토어 수수료 반영 (VAT 포함)
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          네이버 스마트스토어 마진 · 수수료 · 손익분기 ROAS 계산기
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-2xl">
+          매출 등급별 Npay 수수료(1.947%~3.630%, 상품가+배송비 적용)와 유입 경로별 판매수수료(3.0%/1.0%, 브랜드스토어 4.0%/2.0%)를 반영해 건당 순수익, 순마진율, 손익분기 ROAS를 한눈에 확인하세요.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btn-copy-summary" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition shadow-sm">
+          결과 복사
+        </button>
+        <button type="button" id="btn-ns-csv" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+          CSV 내보내기
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Calculator Grid -->
+    <section id="sec-calc" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Inputs -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 font-medium">빠른 프리셋:</span>
+          <button type="button" data-preset="free-ship" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 text-slate-700 font-medium transition">무료배송 29,900원</button>
+          <button type="button" data-preset="paid-ship" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 text-slate-700 font-medium transition">유료배송 19,900원</button>
+          <button type="button" data-preset="mkt-link" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 text-slate-700 font-medium transition">마케팅 링크 유입 (1.0%)</button>
+          <button type="button" data-preset="brand" class="preset-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 text-slate-700 font-medium transition">브랜드스토어 59,000원</button>
+        </div>
+
+        <!-- Store Type & Channel -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">스토어 유형</label>
+            <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1">
+              <button type="button" id="store-smart" class="py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm transition">스마트스토어</button>
+              <button type="button" id="store-brand" class="py-1.5 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">브랜드스토어</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="ns-channel" class="block text-xs font-semibold text-slate-600 mb-1.5">유입 경로 (판매수수료, VAT 포함)</label>
+            <select id="ns-channel" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="default" id="opt-ch-default">기본 유입 — 네이버 쇼핑·검색 (3.0%)</option>
+              <option value="marketing" id="opt-ch-mkt">판매자 마케팅 링크·광고 유입 (1.0%)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Npay Tier -->
+        <div>
+          <label for="ns-npay-tier" class="block text-xs font-semibold text-slate-600 mb-1.5">매출 등급 — Npay 주문관리수수료 (VAT 포함, 상품가+배송비 적용)</label>
+          <select id="ns-npay-tier" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="0.01947">영세 (연매출 3억 이하) — 1.947%</option>
+            <option value="0.02565">중소1 (연매출 3억~5억) — 2.565%</option>
+            <option value="0.02730">중소2 (연매출 5억~10억) — 2.730%</option>
+            <option value="0.03005">중소3 (연매출 10억~30억) — 3.005%</option>
+            <option value="0.03630" selected>일반 / 신규 사업자 (연매출 30억 초과·신규) — 3.630%</option>
+          </select>
+        </div>
+
+        <!-- Price & Cost Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <div>
+            <label for="ns-price" class="block text-xs font-semibold text-slate-600 mb-1">상품 판매가 (원)</label>
+            <input id="ns-price" type="number" min="0" step="100" value="29900" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label for="ns-cost" class="block text-xs font-semibold text-slate-600 mb-1">매입원가 + 포장부자재 (원)</label>
+            <input id="ns-cost" type="number" min="0" step="100" value="11000" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label for="ns-ship-buyer" class="block text-xs font-semibold text-slate-600 mb-1">고객 부담 배송비 (원) <span class="text-slate-400 font-normal">(무료배송 시 0)</span></label>
+            <input id="ns-ship-buyer" type="number" min="0" step="100" value="3000" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label for="ns-ship-actual" class="block text-xs font-semibold text-slate-600 mb-1">실제 택배 발송비 (원)</label>
+            <input id="ns-ship-actual" type="number" min="0" step="100" value="3200" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="ns-ads" class="block text-xs font-semibold text-slate-600 mb-1">건당 광고비 (원) <span class="text-slate-400 font-normal">(네이버 쇼핑검색광고·메타 등)</span></label>
+            <input id="ns-ads" type="number" min="0" step="100" value="2500" class="tabular w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-[11px] text-slate-400">※ Npay 수수료는 (판매가+고객부담 배송비)에, 판매수수료는 판매가에 적용됩니다.</span>
+          <button type="button" id="btn-reset" class="text-xs font-medium text-slate-500 hover:text-slate-800 shrink-0 ml-2">초기화</button>
+        </div>
+      </div>
+
+      <!-- Right: Live Dashboard -->
+      <div class="lg:col-span-5 space-y-5">
+        <!-- Main Result Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <div class="text-xs font-semibold text-slate-500">건당 예상 순수익 (광고비 차감 후)</div>
+            <div id="out-net" class="tabular text-3xl sm:text-4xl font-extrabold text-emerald-600 mt-1">14,109원</div>
+            <div id="out-settle-sub" class="tabular text-xs text-slate-500 mt-1">정산 예정금액: 30,809원 (결제총액 32,900원)</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+            <div>
+              <div class="text-xs text-slate-500">순마진율 (판매가 대비)</div>
+              <div id="out-margin" class="tabular text-xl font-bold text-slate-900 mt-0.5">47.2%</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500">손익분기 ROAS</div>
+              <div id="out-roas" class="tabular text-xl font-bold text-emerald-600 mt-0.5">180%</div>
+            </div>
+          </div>
+
+          <!-- Itemized Breakdown -->
+          <dl class="pt-3 border-t border-slate-100 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between">
+              <dt id="lbl-npay-fee" class="text-slate-600">Npay 수수료 (3.630%, 상품+배송비)</dt>
+              <dd id="out-npay-fee" class="tabular font-medium text-slate-900">1,194원</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt id="lbl-sales-fee" class="text-slate-600">판매수수료 (3.0%, 상품가)</dt>
+              <dd id="out-sales-fee" class="tabular font-medium text-slate-900">897원</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-600 font-medium">네이버 수수료 합계 (VAT 포함)</dt>
+              <dd id="out-total-fee" class="tabular font-bold text-rose-600">2,091원</dd>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-slate-100">
+              <dt class="text-slate-600">매입원가 + 실제 택배비</dt>
+              <dd id="out-cogs-ship" class="tabular font-medium text-slate-900">14,200원</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-600">광고비 제외 공헌이익</dt>
+              <dd id="out-contrib" class="tabular font-semibold text-slate-900">16,609원</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-600">건당 광고비</dt>
+              <dd id="out-ads-val" class="tabular font-medium text-slate-900">2,500원</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Chart Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900">결제금액 수익 구조</h2>
+            <span id="out-badge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">스마트스토어</span>
+          </div>
+          <div class="relative h-52">
+            <canvas id="ns-chart"></canvas>
+          </div>
+        </div>
+
+        <button type="button" id="btn-ns-csv-2" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+          계산 결과 CSV 다운로드 (엑셀 호환)
+        </button>
+      </div>
+    </section>
+
+    <!-- 2026 Fee Schedule Table + FAQ -->
+    <section id="sec-rates" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-3">2026 네이버 스마트스토어 수수료 요약 (VAT 포함)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm tabular">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                <th class="py-2 pr-2">구분</th>
+                <th class="py-2 px-2">요율 (VAT 포함)</th>
+                <th class="py-2 pl-2">적용 기준</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2 pr-2 font-semibold">Npay 영세 (3억 이하)</td><td class="py-2 px-2">1.947%</td><td class="py-2 pl-2 text-slate-600">상품가 + 고객부담 배송비</td></tr>
+              <tr><td class="py-2 pr-2 font-semibold">Npay 중소1 (3~5억)</td><td class="py-2 px-2">2.565%</td><td class="py-2 pl-2 text-slate-600">상품가 + 고객부담 배송비</td></tr>
+              <tr><td class="py-2 pr-2 font-semibold">Npay 중소2 (5~10억)</td><td class="py-2 px-2">2.730%</td><td class="py-2 pl-2 text-slate-600">상품가 + 고객부담 배송비</td></tr>
+              <tr><td class="py-2 pr-2 font-semibold">Npay 중소3 (10~30억)</td><td class="py-2 px-2">3.005%</td><td class="py-2 pl-2 text-slate-600">상품가 + 고객부담 배송비</td></tr>
+              <tr><td class="py-2 pr-2 font-semibold">Npay 일반 / 신규</td><td class="py-2 px-2">3.630%</td><td class="py-2 pl-2 text-slate-600">상품가 + 고객부담 배송비</td></tr>
+              <tr><td class="py-2 pr-2 font-semibold text-emerald-700">스마트스토어 판매수수료</td><td class="py-2 px-2 font-bold text-emerald-700">기본 3.0% / 링크 1.0%</td><td class="py-2 pl-2 text-slate-600">상품가 기준</td></tr>
+              <tr><td class="py-2 pr-2 font-semibold text-slate-800">브랜드스토어 판매수수료</td><td class="py-2 px-2 font-bold">기본 4.0% / 링크 2.0%</td><td class="py-2 pl-2 text-slate-600">상품가 기준</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-500 mt-3">
+          쿠팡도 함께 판매 중이신가요? <a href="../coupang-rocket-growth/" class="text-emerald-600 hover:underline font-medium">쿠팡 로켓그로스 마진 계산기</a>도 바로 비교해 보세요.
+        </p>
+      </div>
+
+      <div id="sec-faq" class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">자주 묻는 질문 (FAQ)</h2>
+        <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-emerald-600" aria-expanded="true">
+              <span>무료배송과 유료배송 중 어느 쪽이 수수료에 유리한가요?</span>
+              <span class="faq-icon text-slate-400 ml-2">-</span>
+            </button>
+            <div class="faq-body text-slate-600 mt-1.5 leading-relaxed">
+              Npay 수수료는 상품가+배송비에 모두 부과되지만, 판매수수료(3.0% 또는 1.0%)는 상품가에만 적용됩니다. 따라서 3,000원 배송비를 별도로 받는 유료배송 구조가 배송비를 상품가에 녹인 무료배송보다 판매수수료(약 90원)를 아낄 수 있습니다.
+            </div>
+          </div>
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-emerald-600" aria-expanded="false">
+              <span>판매자 마케팅 링크 유입(1.0%)은 언제 적용되나요?</span>
+              <span class="faq-icon text-slate-400 ml-2">+</span>
+            </button>
+            <div class="faq-body hidden text-slate-600 mt-1.5 leading-relaxed">
+              스마트스토어센터에서 발급한 판매자 마케팅 링크를 인스타그램·블로그·외부 광고 등에 연결해 고객이 구매한 경우, 기본 판매수수료(3.0%) 대신 할인된 1.0%(브랜드스토어 2.0%)가 적용됩니다.
+            </div>
+          </div>
+          <div class="py-2.5">
+            <button type="button" class="faq-btn w-full flex justify-between items-center text-left font-semibold text-slate-800 hover:text-emerald-600" aria-expanded="false">
+              <span>손익분기 ROAS는 어떻게 활용하나요?</span>
+              <span class="faq-icon text-slate-400 ml-2">+</span>
+            </button>
+            <div class="faq-body hidden text-slate-600 mt-1.5 leading-relaxed">
+              예를 들어 손익분기 ROAS가 180%라면, 광고비 1만 원당 매출이 최소 1만 8천 원 이상 나와야 적자를 면합니다. 실제 광고 운영 시에는 목표 순마진을 고려해 손익분기 ROAS보다 여유 있게 목표치를 설정하세요.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Clean CTA Slot -->
+    <section class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">국내 셀러 필수 비교 도구</div>
+        <h2 class="text-base sm:text-lg font-bold mt-0.5">스마트스토어 vs 쿠팡 로켓그로스 마진 비교하기</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">같은 상품의 원가와 판매가로 쿠팡 로켓그로스 입출고비·배송비·손익분기 ROAS까지 바로 비교해 보세요.</p>
+      </div>
+      <div class="shrink-0">
+        <a href="../coupang-rocket-growth/" class="inline-block px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs sm:text-sm font-bold transition">
+          쿠팡 로켓그로스 계산기 &rarr;
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-4 border-t border-slate-200">
+      네이버 스마트스토어 마진 수수료 계산기 2026 · 독립 셀러 유틸리티 (네이버 공식 페이지 아님) · 실제 정산 내역은 스마트스토어센터에서 확인하세요.
+    </footer>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const PRESETS = {
+      'free-ship': { store: 'smart', channel: 'default', npay: '0.03630', price: 29900, cost: 11000, shipBuyer: 0, shipActual: 3200, ads: 2500 },
+      'paid-ship': { store: 'smart', channel: 'default', npay: '0.02565', price: 19900, cost: 7500, shipBuyer: 3000, shipActual: 3000, ads: 2000 },
+      'mkt-link': { store: 'smart', channel: 'marketing', npay: '0.01947', price: 34900, cost: 12000, shipBuyer: 3000, shipActual: 3200, ads: 3500 },
+      'brand': { store: 'brand', channel: 'default', npay: '0.03630', price: 59000, cost: 21000, shipBuyer: 0, shipActual: 3500, ads: 6000 }
+    };
+
+    let storeType = 'smart'; // 'smart' | 'brand'
+    let nsChart = null;
+    let lastNs = null;
+    let toastTimer = null;
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => `${Math.round(n).toLocaleString('ko-KR')}원`;
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function getSalesRate() {
+      const ch = $('ns-channel').value;
+      if (storeType === 'brand') {
+        return ch === 'marketing' ? 0.02 : 0.04;
+      }
+      return ch === 'marketing' ? 0.01 : 0.03;
+    }
+
+    function updateChannelLabels() {
+      const isBrand = storeType === 'brand';
+      $('opt-ch-default').textContent = isBrand
+        ? '기본 유입 — 네이버 쇼핑·검색 (브랜드 4.0%)'
+        : '기본 유입 — 네이버 쇼핑·검색 (3.0%)';
+      $('opt-ch-mkt').textContent = isBrand
+        ? '판매자 마케팅 링크·광고 유입 (브랜드 2.0%)'
+        : '판매자 마케팅 링크·광고 유입 (1.0%)';
+      $('out-badge').textContent = isBrand ? '브랜드스토어' : '스마트스토어';
+    }
+
+    function updateChart(net, totalFee, cogsShip, ads) {
+      const ctx = $('ns-chart').getContext('2d');
+      const data = [Math.max(0, net), Math.max(0, totalFee), Math.max(0, cogsShip), Math.max(0, ads)];
+      if (!nsChart) {
+        nsChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['순수익', '네이버 수수료', '원가+택배비', '광고비'],
+            datasets: [{ data, backgroundColor: ['#10b981', '#e11d48', '#64748b', '#f59e0b'], borderWidth: 0, hoverOffset: 4 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 11, padding: 12, font: { family: 'Inter', size: 11 } } },
+              tooltip: { callbacks: { label: (item) => ` ${item.label}: ${fmt(item.raw)}` } }
+            }
+          }
+        });
+      } else {
+        nsChart.data.datasets[0].data = data;
+        nsChart.update();
+      }
+    }
+
+    function calc() {
+      const price = Math.max(0, parseFloat($('ns-price').value) || 0);
+      const cost = Math.max(0, parseFloat($('ns-cost').value) || 0);
+      const shipBuyer = Math.max(0, parseFloat($('ns-ship-buyer').value) || 0);
+      const shipActual = Math.max(0, parseFloat($('ns-ship-actual').value) || 0);
+      const ads = Math.max(0, parseFloat($('ns-ads').value) || 0);
+      const npayRate = parseFloat($('ns-npay-tier').value) || 0.0363;
+      const salesRate = getSalesRate();
+
+      const totalPaid = price + shipBuyer;
+      const npayFee = totalPaid * npayRate;
+      const salesFee = price * salesRate;
+      const totalFee = npayFee + salesFee;
+      const settlement = totalPaid - totalFee;
+      const cogsShip = cost + shipActual;
+      const contrib = settlement - cogsShip;
+      const net = contrib - ads;
+      const marginPct = price > 0 ? (net / price) * 100 : 0;
+      const beRoas = contrib > 0 && price > 0 ? (price / contrib) * 100 : 0;
+
+      const netEl = $('out-net');
+      netEl.textContent = fmt(net);
+      netEl.className = `tabular text-3xl sm:text-4xl font-extrabold mt-1 ${net >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      $('out-settle-sub').textContent = `정산 예정금액: ${fmt(settlement)} (결제총액 ${fmt(totalPaid)})`;
+
+      const marginEl = $('out-margin');
+      marginEl.textContent = `${marginPct.toFixed(1)}%`;
+      marginEl.className = `tabular text-xl font-bold mt-0.5 ${marginPct >= 0 ? 'text-slate-900' : 'text-rose-600'}`;
+
+      const roasEl = $('out-roas');
+      roasEl.textContent = contrib > 0 && price > 0 ? `${Math.round(beRoas).toLocaleString('ko-KR')}%` : '적자 구조';
+      roasEl.className = `tabular text-xl font-bold mt-0.5 ${contrib > 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      $('lbl-npay-fee').textContent = `Npay 수수료 (${(npayRate * 100).toFixed(3)}%, 상품+배송비)`;
+      $('out-npay-fee').textContent = fmt(npayFee);
+      $('lbl-sales-fee').textContent = `판매수수료 (${(salesRate * 100).toFixed(1)}%, 상품가)`;
+      $('out-sales-fee').textContent = fmt(salesFee);
+      $('out-total-fee').textContent = fmt(totalFee);
+      $('out-cogs-ship').textContent = fmt(cogsShip);
+      $('out-contrib').textContent = fmt(contrib);
+      $('out-ads-val').textContent = fmt(ads);
+
+      updateChart(net, totalFee, cogsShip, ads);
+
+      lastNs = {
+        storeType: storeType === 'brand' ? '브랜드스토어' : '스마트스토어',
+        npayRatePct: (npayRate * 100).toFixed(3),
+        salesRatePct: (salesRate * 100).toFixed(1),
+        price, cost, shipBuyer, shipActual, ads,
+        npayFee, salesFee, totalFee, settlement, contrib, net, marginPct, beRoas
+      };
+    }
+
+    function setStoreType(type) {
+      storeType = type;
+      const isSmart = type === 'smart';
+      $('store-smart').className = isSmart
+        ? 'py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm transition'
+        : 'py-1.5 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      $('store-brand').className = !isSmart
+        ? 'py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm transition'
+        : 'py-1.5 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      updateChannelLabels();
+      calc();
+    }
+
+    function exportCsv() {
+      if (!lastNs) return;
+      const r = lastNs;
+      const csv = '\uFEFF스토어유형,판매가,매입원가,고객부담배송비,실제택배비,건당광고비,Npay요율(%),판매수수료율(%),Npay수수료,판매수수료,총네이버수수료,정산예정액,건당순수익,순마진율(%),손익분기ROAS(%)\n' +
+        `${r.storeType},${r.price},${r.cost},${r.shipBuyer},${r.shipActual},${r.ads},${r.npayRatePct},${r.salesRatePct},${Math.round(r.npayFee)},${Math.round(r.salesFee)},${Math.round(r.totalFee)},${Math.round(r.settlement)},${Math.round(r.net)},${r.marginPct.toFixed(1)},${Math.round(r.beRoas)}`;
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'naver_smartstore_margin_2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('스마트스토어 마진 CSV를 다운로드했습니다');
+    }
+
+    function copySummary() {
+      if (!lastNs) return;
+      const r = lastNs;
+      const text = [
+        `네이버 ${r.storeType} 마진 계산기 2026`,
+        `판매가: ${fmt(r.price)} | 원가: ${fmt(r.cost)} | 배송비(고객/실제): ${fmt(r.shipBuyer)}/${fmt(r.shipActual)}`,
+        `네이버 수수료 합계: ${fmt(r.totalFee)} (Npay ${r.npayRatePct}% + 판매 ${r.salesRatePct}%)`,
+        `건당 순수익: ${fmt(r.net)} (순마진율 ${r.marginPct.toFixed(1)}% / 손익분기 ROAS ${r.contrib > 0 ? Math.round(r.beRoas) + '%' : '적자'})`
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('계산 결과를 클립보드에 복사했습니다')).catch(() => showToast('복사를 지원하지 않는 환경입니다'));
+      } else {
+        showToast('복사를 지원하지 않는 환경입니다');
+      }
+    }
+
+    $('store-smart').addEventListener('click', () => setStoreType('smart'));
+    $('store-brand').addEventListener('click', () => setStoreType('brand'));
+    ['ns-channel', 'ns-npay-tier'].forEach((id) => $(id).addEventListener('change', calc));
+    ['ns-price', 'ns-cost', 'ns-ship-buyer', 'ns-ship-actual', 'ns-ads'].forEach((id) => $(id).addEventListener('input', calc));
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        $('ns-channel').value = p.channel;
+        $('ns-npay-tier').value = p.npay;
+        $('ns-price').value = p.price;
+        $('ns-cost').value = p.cost;
+        $('ns-ship-buyer').value = p.shipBuyer;
+        $('ns-ship-actual').value = p.shipActual;
+        $('ns-ads').value = p.ads;
+        setStoreType(p.store);
+        showToast(`프리셋 적용: ${btn.textContent}`);
+      });
+    });
+
+    $('btn-reset').addEventListener('click', () => {
+      $('ns-channel').value = 'default';
+      $('ns-npay-tier').value = '0.03630';
+      $('ns-price').value = 29900;
+      $('ns-cost').value = 11000;
+      $('ns-ship-buyer').value = 3000;
+      $('ns-ship-actual').value = 3200;
+      $('ns-ads').value = 2500;
+      setStoreType('smart');
+      showToast('기본값으로 초기화했습니다');
+    });
+
+    $('btn-ns-csv').addEventListener('click', exportCsv);
+    $('btn-ns-csv-2').addEventListener('click', exportCsv);
+    $('btn-copy-summary').addEventListener('click', copySummary);
+    $('nav-calc').addEventListener('click', () => $('sec-calc').scrollIntoView({ behavior: 'smooth' }));
+    $('nav-rates').addEventListener('click', () => $('sec-rates').scrollIntoView({ behavior: 'smooth' }));
+    $('nav-faq').addEventListener('click', () => $('sec-faq').scrollIntoView({ behavior: 'smooth' }));
+
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !body.classList.contains('hidden');
+        body.classList.toggle('hidden', isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        icon.textContent = isOpen ? '+' : '-';
+      });
+    });
+
+    updateChannelLabels();
+    calc();
+  </script>
+</body>
+</html>
