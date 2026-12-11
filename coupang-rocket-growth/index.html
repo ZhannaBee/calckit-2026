@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://calckit-2026.dlgnsdlf.workers.dev/coupang-rocket-growth/">
   <title>쿠팡 로켓그로스 마진·수수료·ROAS 손익분기 계산기 (2026)</title>
   <meta name="description" content="2026년 쿠팡 로켓그로스 판매수수료(부가세 포함), 사이즈별 입출고비·배송비, 광고비 손익분기 ROAS와 건당 순수익을 바로 계산하고 CSV로 내보낼 수 있는 무료 계산기입니다.">
   <script type="application/ld+json">
@@ -101,6 +105,100 @@
         </button>
       </div>
     </div>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900">쿠팡 로켓그로스 수수료는 어떻게 정산되나요?</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        로켓그로스는 판매자가 상품을 쿠팡 물류센터로 보내면 쿠팡이 보관·포장·배송·반품 회수까지 맡는 방식입니다. 그래서 판매자배송(마켓플레이스)보다 정산에서 빠지는 항목이 많습니다. 크게 네 가지입니다.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-4">
+          <h3 class="font-bold text-slate-900">① 카테고리 판매수수료 (+부가세 10%)</h3>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">상품 카테고리와 판매가 구간에 따라 요율이 정해집니다. 생활용품·식품은 낮고, 패션·뷰티·디지털은 높은 편입니다. 공지된 요율은 부가세 별도인 경우가 많아 정산에서는 10%가 더해집니다. 이 계산기는 입력한 요율에 1.1을 곱해 부가세 포함 수수료를 계산합니다.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-4">
+          <h3 class="font-bold text-slate-900">② 입출고비 + 배송비 (+부가세 10%)</h3>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">상품의 부피·무게로 정해지는 사이즈 구간별로 입고비, 보관비, 출고·배송비가 붙습니다. 위 입력란의 &lsquo;로켓그로스 상품 사이즈&rsquo;를 고르면 시작가가 자동으로 들어가고, 실제 계약 요금이 다르면 직접 고쳐 넣을 수 있습니다.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-4">
+          <h3 class="font-bold text-slate-900">③ 반품·회수·재입고</h3>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">고객 변심 반품이면 회수 배송비와 검수·재포장 비용이 발생하고, 상품이 훼손되면 판매 불가로 처리될 수 있습니다. 반품률이 높은 상품은 평균 반품 비용을 원가에 얹어 계산하는 편이 안전합니다.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-4">
+          <h3 class="font-bold text-slate-900">④ 광고비 (별도)</h3>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">쿠팡 광고는 판매수수료·물류비와 별도로 청구됩니다. 건당 광고비를 얼마로 잡느냐에 따라 순수익이 크게 달라지므로, 광고를 켠 상품은 &lsquo;광고비 차감 후 순수익&rsquo;을 기준으로 판단하세요.</p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        정산은 배송 완료 후 확정되고, 반품·취소가 발생하면 수수료와 물류비가 함께 조정됩니다. 그래서 한 건의 마진을 계산할 때는 <strong>가장 보수적인 값(높은 수수료율, 높은 물류비, 높은 광고비)</strong>을 넣어 적자 여부를 먼저 확인하는 것이 좋습니다.
+      </p>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900">계산 예시 3가지</h2>
+      <p class="text-xs sm:text-sm text-slate-600">아래 숫자는 이 페이지의 계산 로직으로 그대로 재현한 값입니다(판매수수료 10.8%, 물류비 2,200원, 부가세 10% 포함).</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm tabular border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+              <th class="py-2 pr-2">항목</th>
+              <th class="py-2 px-2">예시 A · 저가 상품</th>
+              <th class="py-2 px-2">예시 B · 고가 상품</th>
+              <th class="py-2 pl-2">예시 C · 광고 확대</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr><td class="py-2 pr-2 font-medium">판매가</td><td class="py-2 px-2">19,900원</td><td class="py-2 px-2">39,900원</td><td class="py-2 pl-2">24,900원</td></tr>
+            <tr><td class="py-2 pr-2 font-medium">매입원가 + 포장</td><td class="py-2 px-2">6,000원</td><td class="py-2 px-2">14,000원</td><td class="py-2 pl-2">8,500원</td></tr>
+            <tr><td class="py-2 pr-2 font-medium">판매수수료 (VAT 포함)</td><td class="py-2 px-2">2,364원</td><td class="py-2 px-2">4,740원</td><td class="py-2 pl-2">2,958원</td></tr>
+            <tr><td class="py-2 pr-2 font-medium">물류비 (VAT 포함)</td><td class="py-2 px-2">2,420원</td><td class="py-2 px-2">2,420원</td><td class="py-2 pl-2">2,420원</td></tr>
+            <tr><td class="py-2 pr-2 font-medium">광고비</td><td class="py-2 px-2">2,000원</td><td class="py-2 px-2">4,000원</td><td class="py-2 pl-2">5,000원</td></tr>
+            <tr><td class="py-2 pr-2 font-medium">광고비 제외 공헌이익</td><td class="py-2 px-2">9,116원</td><td class="py-2 px-2">18,740원</td><td class="py-2 pl-2">11,022원</td></tr>
+            <tr><td class="py-2 pr-2 font-semibold">건당 순수익</td><td class="py-2 px-2 font-bold text-emerald-700">7,116원</td><td class="py-2 px-2 font-bold text-emerald-700">14,740원</td><td class="py-2 pl-2 font-bold text-emerald-700">6,022원</td></tr>
+            <tr><td class="py-2 pr-2 font-medium">순마진율</td><td class="py-2 px-2">35.8%</td><td class="py-2 px-2">36.9%</td><td class="py-2 pl-2">24.2%</td></tr>
+            <tr><td class="py-2 pr-2 font-medium">손익분기 ROAS</td><td class="py-2 px-2">218%</td><td class="py-2 px-2">213%</td><td class="py-2 pl-2">226%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2">
+        <p><strong>예시 A</strong>는 2만원 안팎 저가 상품입니다. 판매수수료와 물류비를 합치면 4,784원으로 판매가의 24%가 빠지고, 광고비까지 넣으면 순수익은 7,116원(35.8%)입니다. 저가 상품은 같은 요율이라도 물류비 비중이 커서 마진이 급격히 줄어듭니다.</p>
+        <p><strong>예시 B</strong>는 4만원 안팎 상품으로, 물류비 비중이 낮아져 순마진율이 36.9%로 올라갑니다. 판매가를 올릴 때는 카테고리 요율이 판매가 구간에 따라 달라지는지 먼저 확인해야 합니다.</p>
+        <p><strong>예시 C</strong>는 같은 24,900원 상품에 광고비를 2,500원에서 5,000원으로 늘린 경우입니다. 손익분기 ROAS는 광고비와 무관하게 226%로 같지만, 실제 순수익은 8,522원에서 6,022원으로 줄어듭니다. 광고 ROAS가 226%보다 낮으면 이 상품은 광고를 켤수록 손해입니다.</p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900">자주 묻는 질문</h2>
+      <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">로켓그로스와 판매자배송은 수수료가 어떻게 다른가요?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">판매자배송은 판매수수료만 빠지고 배송·보관은 판매자가 직접 부담합니다. 로켓그로스는 판매수수료에 입출고비·배송비가 더해지지만, 쿠팡이 물류를 대신하고 로켓배송 표기가 붙습니다. 두 방식을 비교하려면 이 계산기의 물류비 칸에 판매자배송의 실제 택배·보관 비용을 넣어 같은 기준으로 보세요.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">판매수수료에 부가세가 붙나요?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">카테고리별 요율은 부가세 별도로 공지되는 경우가 많고, 정산에서는 부가세 10%가 더해집니다. 이 계산기는 입력한 요율에 1.1을 곱해 부가세 포함 금액을 보여줍니다. 계약서나 판매자센터에 &lsquo;VAT 포함&rsquo;으로 적혀 있다면 요율을 직접 조정하세요.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">손익분기 ROAS는 어떻게 활용하나요?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">광고비를 빼기 전 공헌이익으로 판매가를 나눈 값입니다. 예를 들어 손익분기 ROAS가 226%라면 광고 1만원당 매출이 2만 2,600원은 나와야 광고비를 회수합니다. 실제 캠페인 ROAS가 이보다 낮으면 광고를 켤수록 적자가 쌓입니다.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">반품이 많은 상품은 어떻게 계산하나요?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">반품률 × (회수 배송비 + 검수·재포장 비용 + 판매 불가 손실)을 건당 비용으로 환산해 매입원가에 더하면 보수적인 마진이 나옵니다. 예를 들어 반품률 10%, 건당 반품 비용 5,000원이면 원가에 500원을 더해 넣으세요.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">무료배송 쿠폰이나 할인은 어디에 넣나요?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">고객이 실제로 결제한 금액을 판매가에 넣는 것이 가장 정확합니다. 쿠폰·할인을 판매가에서 빼고 계산하면 판매수수료가 실제보다 적게 계산될 수 있습니다. 판매자 부담 할인은 원가 쪽에 더하는 방법도 있습니다.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">2026년 요율은 어디서 확인하나요?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">카테고리별 판매수수료율과 사이즈별 입출고·배송비는 쿠팡 판매자센터 공지와 계약 자료에서 확인할 수 있습니다. 요율은 카테고리·판매가 구간·계약 조건에 따라 달라지므로, 이 계산기의 기본값은 시작점으로만 쓰고 실제 요율로 바꿔 확인하세요. 쿠팡 공식 페이지가 아닌 독립 도구입니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-2">
+      <h2 class="text-base font-bold text-slate-900">참고 자료</h2>
+      <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+        <li>· 쿠팡 판매자센터 — <a href="https://sell.coupang.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline">sell.coupang.com</a> (카테고리별 판매수수료·물류비 공지)</li>
+        <li>· 쿠팡 — <a href="https://www.coupang.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline">coupang.com</a></li>
+      </ul>
+      <p class="text-xs text-slate-600 leading-relaxed pt-1">네이버 스마트스토어와 함께 판매한다면 <a href="../naver-smartstore-margin-calculator/" class="text-emerald-600 hover:underline font-medium">스마트스토어 마진 계산기</a>로 같은 상품의 수수료 구조를 비교해 보세요.</p>
+    </section>
 
     <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 mt-8">
       <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-1.5 text-slate-500 font-medium">

@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://calckit-2026.dlgnsdlf.workers.dev/">
   <title>CalcKit 2026 — Seller, SaaS, SmartStore &amp; Solar ROI Calculators</title>
-  <meta name="description" content="Free 2026 fee, margin, reverse-pricing, and payback calculators for Etsy (US/UK/CA), Stripe Australia &amp; Global, Naver SmartStore, Coupang Rocket Growth, and Solar Battery ROI. Fast, ad-light, CSV export included.">
+  <meta name="description" content="Free 2026 calculators: Etsy fee and margin (US/UK/CA), Stripe Australia &amp; Global, Naver SmartStore, Coupang Rocket Growth, Solar Battery ROI, and Korea year-end tax refund (2026 귀속 연말정산). Fast, sign-up free, CSV export included.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -13,7 +17,7 @@
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Free 2026 fee, margin, reverse-pricing, and ROI calculators for Etsy US/UK/Canada, Stripe Global & Australia, Naver SmartStore, Coupang Rocket Growth, and Solar Battery Payback."
+    "description": "Free 2026 fee, margin, reverse-pricing, and ROI calculators for Etsy US/UK/Canada, Stripe Global & Australia, Naver SmartStore, Coupang Rocket Growth, Solar Battery Payback, and Korea year-end tax refund (2026 귀속 연말정산)."
   }
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -46,6 +50,15 @@
     </section>
 
     <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <a href="./2026-year-end-tax-calculator/" class="group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-teal-400 hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Korea · KR · 시즌</span>
+          <h2 class="text-lg font-bold text-slate-900 mt-1 group-hover:text-teal-600 transition">2026년 귀속 연말정산 계산기</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2">총급여·부양가족·카드·연금저축·월세·기부금을 넣어 예상 결정세액과 환급·추가납부액을 계산합니다. 2026년 개정 7가지 반영, 세율표·계산 예시·FAQ 포함.</p>
+        </div>
+        <div class="mt-5 text-xs font-semibold text-teal-600">계산기 열기 &rarr;</div>
+      </a>
+
       <a href="./etsy-profit-calculator/" class="group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-orange-400 hover:shadow-md transition flex flex-col justify-between">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Global · EN</span>
@@ -119,9 +132,25 @@
       </a>
     </section>
 
-    <!-- ADSENSE_BANNER_SLOT -->
-    <section class="bg-white rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-400">
-      AdSense / Affiliate Partner Banner Slot — Replace with your ad unit or partner CTA once live.
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold text-slate-900">How these calculators work</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+        Every CalcKit tool runs entirely in your browser. Nothing you type is uploaded, stored, or shared, and no account is required. Each calculator copies the published fee schedules, tax rates, and refund rules of the year in its title, and the page states the source and the date it was checked.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 text-xs sm:text-sm">
+        <div>
+          <h3 class="font-semibold text-slate-900">Rates you can trace</h3>
+          <p class="text-slate-600 mt-1 leading-relaxed">Platform fees, insurance rates, and tax brackets are listed with the official notice or statute they come from, so you can check the number yourself before you rely on it.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900">No hidden inputs</h3>
+          <p class="text-slate-600 mt-1 leading-relaxed">Every field is optional except the ones the result depends on. Leave the rest at zero and the calculator still shows a complete breakdown, line by line.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900">Estimates, not advice</h3>
+          <p class="text-slate-600 mt-1 leading-relaxed">Results are planning estimates. Actual settlements depend on your documents, contract terms, and personal circumstances, so confirm final figures with the platform, your employer, or the tax office.</p>
+        </div>
+      </div>
     </section>
   </main>
 

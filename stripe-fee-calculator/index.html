@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://calckit-2026.dlgnsdlf.workers.dev/stripe-fee-calculator/">
   <title>Stripe Fee Calculator 2026 — US, UK, Australia, Canada, Ireland &amp; International</title>
   <meta name="description" content="Calculate exact 2026 Stripe card fees for US, UK, Australia, Canada, and Ireland. Includes international card surcharge (+1.5%), currency conversion, and reverse gross-up billing.">
   <script type="application/ld+json">
@@ -101,6 +105,97 @@
         </button>
       </div>
     </div>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900">How Stripe's published fees are built</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Every Stripe charge has two components: a percentage of the amount charged and a fixed fee per successful charge. The percentage depends on your account country and the card. The fixed fee matters most on small tickets — $0.30 on a $5 charge is 6.0% before the percentage even applies.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-4">
+          <h3 class="font-bold text-slate-900">1. Base rate and fixed fee</h3>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">Standard published pricing is 2.9% + $0.30 for US accounts, 1.5% + £0.20 in the UK, 1.65% + A$0.30 in Australia, 2.9% + CA$0.30 in Canada, and 1.5% + €0.25 in Ireland. Negotiated volume pricing, Stripe Connect platform fees, and regional pricing can differ, so treat these as the public list rates.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-4">
+          <h3 class="font-bold text-slate-900">2. International cards (+1.5%)</h3>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">A card issued outside your account country adds 1.5%. This applies on top of the base rate, so a US account charging a UK-issued card pays 4.4% + $0.30, not 2.9% + $0.30.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-4">
+          <h3 class="font-bold text-slate-900">3. Currency conversion (+1.0% / +2.0%)</h3>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">When the charge currency differs from your settlement currency, Stripe adds 1.0% for US accounts and 2.0% for most others. The exchange rate applied already includes this margin, so you do not add it twice — the toggle in this calculator models the percentage portion only.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-100 p-4">
+          <h3 class="font-bold text-slate-900">4. Manually entered cards (+0.5%)</h3>
+          <p class="text-slate-600 mt-1.5 leading-relaxed">Keying a card number into a virtual terminal or invoice carries a higher risk profile and adds 0.5%. If you use hosted Checkout or Payment Links, this does not apply.</p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Two more things change the real number. Fees are charged on the <strong>total amount charged</strong> — tax, shipping, and tips included — so a $100 sale with $10 tax is charged on $110. And refunds do not return the processing fee: refunding a $100 charge still costs you the original $3.20. Disputes add a separate dispute fee on top.
+      </p>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900">Worked examples</h2>
+      <p class="text-xs sm:text-sm text-slate-600">These figures come from the same code that runs the calculator above, using the published list rates.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm tabular border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+              <th class="py-2 pr-2">Scenario</th>
+              <th class="py-2 px-2">Rate applied</th>
+              <th class="py-2 px-2">Fee</th>
+              <th class="py-2 px-2">Net payout</th>
+              <th class="py-2 pl-2">Effective rate</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr><td class="py-2 pr-2">US account, $100 domestic card</td><td class="py-2 px-2">2.9% + $0.30</td><td class="py-2 px-2">$3.20</td><td class="py-2 px-2 font-semibold">$96.80</td><td class="py-2 pl-2">3.20%</td></tr>
+            <tr><td class="py-2 pr-2">US account, $500 international + FX</td><td class="py-2 px-2">5.4% + $0.30</td><td class="py-2 px-2">$27.30</td><td class="py-2 px-2 font-semibold">$472.70</td><td class="py-2 pl-2">5.46%</td></tr>
+            <tr><td class="py-2 pr-2">UK account, £250 domestic card</td><td class="py-2 px-2">1.5% + £0.20</td><td class="py-2 px-2">£3.95</td><td class="py-2 px-2 font-semibold">£246.05</td><td class="py-2 pl-2">1.58%</td></tr>
+            <tr><td class="py-2 pr-2">US account, $5 micro-charge</td><td class="py-2 px-2">2.9% + $0.30</td><td class="py-2 px-2">$0.45</td><td class="py-2 px-2 font-semibold">$4.55</td><td class="py-2 pl-2">8.90%</td></tr>
+            <tr><td class="py-2 pr-2">US account, charge to net exactly $1,000</td><td class="py-2 px-2">2.9% + $0.30</td><td class="py-2 px-2">$30.18</td><td class="py-2 px-2 font-semibold">$1,000.00</td><td class="py-2 pl-2">2.93%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2">
+        <p>The first row is the baseline. The second shows why cross-border SaaS pricing needs headroom: 5.46% of revenue disappears before hosting, support, or tax. The UK row is cheaper only because the fixed fee and percentage are lower — a £5 charge in the UK still loses 5.5% to the fixed fee.</p>
+        <p>The last row is the reverse gross-up. To net exactly $1,000 you cannot simply add 2.9% and $0.30; you solve <span class="font-mono text-xs">gross = (net + fixed) / (1 − percentage)</span>, which gives $1,030.18. Charging $1,029.00 would leave you $0.99 short.</p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900">Frequently asked questions</h2>
+      <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">Are these the exact fees I will be charged?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">They are Stripe's published standard list rates for the five account countries in the dropdown. Negotiated pricing, Stripe Connect platform fees, Adaptive Pricing, local payment methods (which often have different rates), and currency-specific pricing can change the number. Always confirm with your own Stripe dashboard's fee report.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">Why does the effective rate differ from the headline rate?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">The headline rate is a percentage, but the fixed fee is charged per transaction. On a $100 charge, $0.30 adds 0.3 percentage points; on a $5 charge it adds 6 points. The calculator always shows the effective rate (fee ÷ amount charged) so small-ticket pricing is visible.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">What does reverse gross-up mode do?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">It answers &ldquo;how much should I charge so that I receive a specific amount?&rdquo; Because the fee applies to the gross amount, you solve gross = (net + fixed fee) ÷ (1 − percentage). Use it when invoicing a client for a fixed payout rather than absorbing the fee yourself.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">Do international and currency conversion fees stack?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">Yes, when both conditions apply — a card issued outside your account country charged in a currency you do not settle in. The calculator adds both percentages to the base rate. If a card is issued abroad but charged in your settlement currency, only the international fee applies.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">Are refunds free on Stripe?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">No. Refunding a payment returns the charge amount to your customer but does not return the processing fee you already paid. If the original payment is disputed, a separate dispute fee applies and the charge can be reversed. Refund-heavy businesses should model fees on gross sales, not net.</p>
+        </details>
+        <details class="py-3"><summary class="font-semibold text-slate-800 cursor-pointer">Which currency are the fees charged in?</summary>
+          <p class="text-slate-600 mt-2 leading-relaxed">Fees follow the presentment currency of the charge. If a customer pays in EUR on a US account, the fee is calculated on the EUR amount and reflected in your settlement currency at Stripe's conversion rate. That is why the FX toggle exists separately from the card country toggle.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-2">
+      <h2 class="text-base font-bold text-slate-900">Sources</h2>
+      <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+        <li>· Stripe pricing — <a href="https://stripe.com/pricing" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">stripe.com/pricing</a></li>
+        <li>· Currencies and FX fees — <a href="https://stripe.com/docs/currencies" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">stripe.com/docs/currencies</a></li>
+        <li>· Payments documentation — <a href="https://stripe.com/docs/payments" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">stripe.com/docs/payments</a></li>
+      </ul>
+      <p class="text-xs text-slate-600 leading-relaxed pt-1">Selling in Australia? Use the dedicated <a href="../stripe-australia-fee-calculator/" class="text-indigo-600 hover:underline font-medium">Stripe Australia fee calculator</a> for AUD-specific rates and GST notes.</p>
+    </section>
 
     <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 mt-8">
       <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-1.5 text-slate-500 font-medium">
