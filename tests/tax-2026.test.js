@@ -68,6 +68,40 @@ test('국민연금 기준소득월액 상한(월 659만원) 적용', () => {
   eq(overCap, atCap, '월 659만원 초과분은 보험료가 늘지 않아야 함');
   eq(atCap, Math.round(6590000 * 0.0475 * 12), '상한 기준 4.75%');
 });
+test('국민연금 기준소득월액 하한(월 41만원) 적용', () => {
+  const low = Tax2026.estimateInsurance(3000000); // 월 25만원
+  eq(low.baseMonthly, 410000, '기준소득월액 하한');
+  eq(low.nationalPension, Math.round(410000 * 0.0475 * 12), '하한 기준 4.75% = 233,700원');
+  eq(Tax2026.estimateInsurance(1200000).nationalPension, Math.round(410000 * 0.0475 * 12), '월 10만원도 하한 적용');
+});
+test('4대보험료는 연금보험료(국민연금)와 특별소득공제(건강·장기요양·고용)로 나뉜다', () => {
+  const ins = Tax2026.estimateInsurance(50000000);
+  eq(ins.special, ins.total - ins.nationalPension, '특별소득공제 = 총액 − 국민연금');
+  eq(ins.special, Math.round(ins.health + ins.longTermCare + ins.employment), '건강+장기+고용');
+});
+
+// ── 근로소득세액공제 한도 ────────────────────────────────
+console.log('\n[근로소득세액공제 한도 — 슬라이딩]');
+test('총급여 3,300만원 이하 74만원', () => eq(Tax2026.laborCreditCap(33000000), 740000));
+test('3,300만 초과 7,000만 이하: 74만 − (총급여−3,300만)×0.8%, 하한 66만', () => {
+  eq(Tax2026.laborCreditCap(35000000), 724000);
+  eq(Tax2026.laborCreditCap(40000000), 684000);
+  eq(Tax2026.laborCreditCap(50000000), 660000, '하한 66만 적용');
+  eq(Tax2026.laborCreditCap(70000000), 660000);
+});
+test('7,000만 초과 1.2억 이하: 66만 − (총급여−7,000만)×50%, 하한 50만', () => {
+  eq(Tax2026.laborCreditCap(70100000), 610000);
+  eq(Tax2026.laborCreditCap(120000000), 500000);
+});
+test('1.2억 초과: 50만 − (총급여−1.2억)×50%, 하한 20만', () => {
+  eq(Tax2026.laborCreditCap(130000000), 200000);
+  eq(Tax2026.laborCreditCap(200000000), 200000);
+});
+test('총급여 3,500만원은 한도 724,000원이 그대로 적용된다', () => {
+  const r = Tax2026.calc({ gross: 35000000, dependents: 1 });
+  eq(r.laborCreditCap, 724000);
+  eq(r.laborCredit, 724000);
+});
 
 // ── 신용카드 소득공제 ────────────────────────────────────────
 console.log('\n[신용카드 등 소득공제]');
@@ -121,6 +155,20 @@ test('일반기부 1,500만원 = 1,000만×15% + 500만×30%', () => {
   const d = Tax2026.donationCredit(15000000, 0);
   eq(d.general, 3000000);
 });
+test('기부금은 근로소득금액의 30%까지만 공제된다', () => {
+  // 총급여 5,000만 → 근로소득금액 37,750,000 → 한도 11,325,000
+  const r = Tax2026.calc({ gross: 50000000, dependents: 1, donation: 20000000 });
+  eq(r.donationLimit, 11325000, '한도');
+  eq(r.donationBase, 11325000, '한도 적용 후 기부금');
+  eq(r.donationCredit, 10000000 * 0.15 + 1325000 * 0.30, '15%·30% 구간 적용');
+  eq(r.specialSum, 1897500);
+  eq(r.donationCapped, true);
+});
+test('한도 이하 기부금은 그대로 공제', () => {
+  const r = Tax2026.calc({ gross: 50000000, dependents: 1, donation: 1000000 });
+  eq(r.donationCredit, 150000);
+  eq(r.donationCapped, false);
+});
 
 // ── 종합 시나리오 ───────────────────────────────────────────
 console.log('\n[종합 시나리오]');
@@ -133,10 +181,71 @@ test('총급여 5,000만·1인 가구: 단계별 값', () => {
   eq(r.taxBase, 31391308, '과세표준');
   eq(r.calcTax, 3448696, '산출세액');
   eq(r.laborCredit, 660000, '근로소득세액공제 한도');
-  eq(r.standardApplied, true, '표준세액공제');
-  eq(r.decisionTax, 2658696, '결정세액');
-  eq(r.localTax, 265870, '지방소득세');
+  eq(r.standardApplied, false, '특별소득공제 경로가 유리');
+  eq(r.specialOrStandard, 0, '표준세액공제 13만원 미적용');
+  eq(r.creditsTotal, 660000, '세액공제는 근로소득세액공제뿐');
+  eq(r.decisionTax, 2788696, '결정세액');
+  eq(r.localTax, 278870, '지방소득세');
   eq(r.refund, null, '기납부 미입력 시 환급 없음');
+});
+
+test('표준세액공제 13만원은 특별소득공제·특별세액공제와 중복되지 않는다', () => {
+  // 총급여 3,000만·건보 150만+고용 27만(수동) → 특별소득공제 경로 579,150원이 유리
+  const r = Tax2026.calc({ gross: 30000000, dependents: 1, insMode: 'manual', insuranceManual: 1770000 });
+  eq(r.taxBase, 16980000, '과세표준');
+  eq(r.pathA.decisionTax, 579150, '특별소득공제 경로');
+  eq(r.pathB.decisionTax, 682500, '표준세액공제 경로');
+  eq(r.standardApplied, false);
+  eq(r.decisionTax, 579150, '결정세액');
+  eq(r.localTax, 57915, '지방소득세');
+});
+
+test('표준세액공제 경로가 유리하면 그 경로를 쓴다 (저소득)', () => {
+  const r = Tax2026.calc({ gross: 20000000, dependents: 1 });
+  eq(r.standardApplied, true);
+  eq(r.specialOrStandard, 130000);
+  eq(r.specialIncomeDeduction, 0, '건강·장기·고용보험료 공제 포기');
+  eq(r.pensionDeduction, r.insurance.nationalPension, '국민연금은 유지');
+  eq(r.decisionTax, r.pathB.decisionTax);
+  assert.ok(r.pathB.decisionTax < r.pathA.decisionTax);
+  eq(r.decisionTax, 121100);
+});
+
+test('의료비 일반 700만원 한도 적용', () => {
+  const r = Tax2026.calc({ gross: 50000000, dependents: 1, medical: 20000000 });
+  eq(r.medicalOver, 18500000, '3% 초과분');
+  eq(r.medicalBase, 7000000, '700만원 한도');
+  eq(r.medicalCredit, 1050000);
+  eq(r.medicalCapped, true);
+  eq(r.decisionTax, 1738696, '결정세액');
+  // 1,000만원 의료비도 3% 초과분 850만이 700만을 넘어 한도가 걸린다
+  eq(Tax2026.calc({ gross: 50000000, dependents: 1, medical: 10000000 }).medicalCredit, 1050000);
+  // 한도 이하(500만)는 그대로
+  eq(Tax2026.calc({ gross: 50000000, dependents: 1, medical: 5000000 }).medicalCredit, Math.round(3500000 * 0.15));
+});
+
+test('환급·지방세 정산: 기납부 지방세 미입력 시 소득세의 10%로 계산', () => {
+  const r = Tax2026.calc({ gross: 50000000, dependents: 1, prepaid: 3000000 });
+  eq(r.decisionTax, 2788696);
+  eq(r.localTax, 278870);
+  eq(r.localPrepaid, 300000, '자동 10%');
+  eq(r.refund, 211304, '소득세 환급');
+  eq(r.refundLocal, 21130, '지방소득세 환급');
+  eq(r.refundTotal, 232434, '총 환급');
+});
+
+test('기납부 지방소득세를 직접 넣으면 그 값으로 정산', () => {
+  const r = Tax2026.calc({ gross: 50000000, dependents: 1, prepaid: 3000000, prepaidLocal: 200000 });
+  eq(r.localPrepaid, 200000);
+  eq(r.refundLocal, 200000 - 278870);
+  eq(r.refundTotal, 211304 + (200000 - 278870));
+});
+
+test('기납부가 결정세액보다 적으면 추가납부', () => {
+  const r = Tax2026.calc({ gross: 50000000, dependents: 1, prepaid: 1000000 });
+  eq(r.refund, 1000000 - r.decisionTax);
+  assert.ok(r.refundTotal < 0, '총액도 추가납부');
+  eq(r.refundTotal, (1000000 - r.decisionTax) + (100000 - r.localTax));
 });
 
 test('결정세액은 0원 미만이 되지 않는다', () => {
